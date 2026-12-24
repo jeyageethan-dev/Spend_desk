@@ -2,13 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=./" />
     <script>
-      window.location.href = './';
+      (async function () {
+        const path = location.pathname;
+        const clean = /^\/Spend_desk\/app\/(transactions|analytics|lend-borrow|google-sheets|settings)\/?$/.test(path);
+        if (clean) {
+          const html = await fetch('/Spend_desk/app/index.html', { cache: 'no-store' }).then(r => r.text());
+          document.open();
+          document.write(html);
+          document.close();
+        } else {
+          location.replace('/Spend_desk/app/');
+        }
+      }());
     </script>
     <title>Spend Desk</title>
   </head>
   <body>
-    <p>Redirecting to <a href="./">Spend Desk</a>...</p>
+    <p>Loading Spend Desk...</p>
   </body>
 </html>
