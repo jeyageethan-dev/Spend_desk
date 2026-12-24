@@ -1,0 +1,950 @@
+/* ==========================================================================
+   SpendDesk P1–P10 Apple-Inspired Premium Design & Motion System
+   Applies across Dashboard, Records, Analytics, Lending, Integrations,
+   Settings, Authentication, and the persistent native shell.
+   ========================================================================== */
+
+:root {
+  /* P1: Typography */
+  --sd-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* P2: Motion Tokens */
+  --sd-ease: cubic-bezier(.22, 1, .36, 1);
+  --sd-ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --sd-dur-press: 100ms;
+  --sd-dur-hover: 120ms;
+  --sd-dur-dropdown: 180ms;
+  --sd-dur-page: 180ms;
+  --sd-dur-toast: 200ms;
+  --sd-dur-toggle: 220ms;
+  --sd-dur-modal: 240ms;
+  --sd-dur-sheet: 280ms;
+  --sd-dur-money: 350ms;
+  --sd-dur-chart: 400ms;
+
+  /* P5: 4px Spacing Scale */
+  --sd-space-1: 4px;
+  --sd-space-2: 8px;
+  --sd-space-3: 12px;
+  --sd-space-4: 16px;
+  --sd-space-5: 20px;
+  --sd-space-6: 24px;
+
+  /* Y7.1 Executive Sage — the single semantic source for authenticated UI. */
+  --sd-bg: #E3E9E5;
+  --sd-surface: #F0F3F1;
+  --sd-surface-2: #EBF0ED;
+  --sd-surface-elevated: #F0F3F1;
+  --sd-field: #E9EEEB;
+  --sd-ink: #1D1D1F;
+  --sd-ink-muted: #535C58;
+  --sd-border: #CCD8D0;
+  --sd-divider: rgba(29, 29, 31, 0.10);
+  --sd-hover: rgba(50, 107, 86, 0.06);
+  --sd-pressed: rgba(50, 107, 86, 0.11);
+  --sd-selected: #D5E4DA;
+  --sd-track: #D1DBD5;
+  --sd-accent: #326B56;
+  --sd-accent-ink: #ffffff;
+  --sd-income: #286C58;
+  --sd-expense: #A04B45;
+  --sd-digital: #456681;
+  --sd-positive: var(--sd-income);
+  --sd-negative: var(--sd-expense);
+  --sd-progress: linear-gradient(90deg, #326B56, #75A88D);
+  --sd-warning: #b86e14;
+  --sd-error: #c93d3d;
+  --sd-switch-off: #CDD4D8;
+  --sd-switch-on: #326B56;
+  --sd-shadow-card: 0 1px 2px rgba(25, 38, 56, 0.03), 0 0 0 1px rgba(25, 38, 56, 0.02);
+  --sd-shadow-menu: 0 10px 28px rgba(25, 38, 56, 0.10), 0 2px 6px rgba(25, 38, 56, 0.05);
+  --sd-shadow-modal: 0 18px 44px rgba(25, 38, 56, 0.16), 0 4px 12px rgba(25, 38, 56, 0.06);
+  --sd-shadow-toast: 0 10px 26px rgba(25, 38, 56, 0.11), 0 2px 6px rgba(25, 38, 56, 0.05);
+  --sd-backdrop: rgba(25, 38, 56, 0.24);
+}
+
+html.dark,
+html.sd-theme-prepaint-dark,
+.native-shell-root.dark,
+.app.dark {
+  /* P8: Semantic Theme Tokens (Midnight Signature Dark Mode) */
+  --sd-bg: #050506;
+  --sd-surface: #101012;
+  --sd-surface-2: #0D0D0F;
+  --sd-surface-elevated: #101012;
+  --sd-field: #19191C;
+  --sd-ink: #F5F5F7;
+  --sd-ink-muted: #AEAEB2;
+  --sd-border: #303034;
+  --sd-divider: rgba(255, 255, 255, 0.08);
+  --sd-hover: rgba(139, 196, 166, 0.09);
+  --sd-pressed: rgba(139, 196, 166, 0.15);
+  --sd-selected: #20382D;
+  --sd-track: #29342E;
+  --sd-accent: #8BC4A6;
+  --sd-accent-ink: #0c1712;
+  --sd-income: #8DD3B9;
+  --sd-expense: #E8A5A0;
+  --sd-digital: #9EBBD5;
+  --sd-positive: var(--sd-income);
+  --sd-negative: var(--sd-expense);
+  --sd-progress: linear-gradient(90deg, #518B70, #A5D2B8);
+  --sd-warning: #e09f3e;
+  --sd-error: #e85c5c;
+  --sd-switch-off: #35353A;
+  --sd-switch-on: #326B56;
+  --sd-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --sd-shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --sd-shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --sd-shadow-toast: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --sd-backdrop: rgba(0, 0, 0, 0.52);
+}
+
+/* Y7.1 mapping. MPA adapters and the native-shell preview use the same
+   variables, so no late per-page colour corrections are needed. */
+#sd5 .app, #m15 .app, #a8 .app, #final6 .app, #sdc1 .app, #sc1 .app,
+#ns-route-host #sd5 .app, #ns-route-host #m15 .app, #ns-route-host #a8 .app,
+#ns-route-host #final6 .app, #ns-route-host #sdc1 .app, #ns-route-host #sc1 .app {
+  --bg: var(--sd-bg);
+  --panel: var(--sd-surface);
+  --side: var(--sd-surface-2);
+  --field: var(--sd-field);
+  --ink: var(--sd-ink);
+  --muted: var(--sd-ink-muted);
+  --sub: var(--sd-ink-muted);
+  --line: var(--sd-border);
+  --accent: var(--sd-accent);
+  --green: var(--sd-income);
+  --red: var(--sd-expense);
+  --blue: var(--sd-digital);
+  --duo: var(--sd-selected);
+  --soft: var(--sd-selected);
+  --track: var(--sd-track);
+}
+
+#sd5 .hero,
+#ns-route-host #sd5 .hero {
+  background: linear-gradient(125deg, #173B2E, #315E4C 65%, #658B77) !important;
+}
+
+/* Every monetary value uses stable tabular figures; semantic source values
+   retain meaning even where the original page uses different class names. */
+#sd5 .app, #m15 .app, #a8 .app, #final6 .app, #sdc1 .app, #sc1 .app {
+  font-family: var(--sd-font-sans) !important;
+  color: var(--sd-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+#sd5 .income, #m15 .income, #a8 .income, #final6 .income,
+#sd5 .lent, #final6 .lent, #final6 .lend { color: var(--sd-income) !important; }
+#sd5 .expense, #m15 .expense, #a8 .expense, #final6 .expense { color: var(--sd-expense) !important; }
+#sd5 .borrowed, #final6 .borrowed, #sd5 .card, #m15 .card, #a8 .card, #final6 .card { color: var(--sd-digital); }
+
+/* The original bars keep their existing dimensions and values. This changes
+   only their material treatment; a zero-width bar remains invisible. */
+#sd5 .bar > i, #sd5 .track > i, #sd5 .progress > i,
+#m15 .bar > i, #m15 .track > i, #m15 .progress > i,
+#a8 .bar > i, #a8 .track > i, #a8 .progress > i,
+#final6 .bar > i, #final6 .track > i, #final6 .progress > i {
+  background: var(--sd-progress) !important;
+  border-radius: inherit;
+  transition: width 220ms var(--sd-ease), background-color 180ms var(--sd-ease);
+}
+#sd5 .bar, #sd5 .track, #sd5 .progress,
+#m15 .bar, #m15 .track, #m15 .progress,
+#a8 .bar, #a8 .track, #a8 .progress,
+#final6 .bar, #final6 .track, #final6 .progress { background: var(--sd-track); }
+
+/* Several immutable source pages set their outer canvas before their local
+   application variables are read. Keep that canvas on the shared Y7.1 token
+   so Records, Lending, Settings, and Integrations never retain an older
+   neutral surface around otherwise themed content. */
+body[data-dashboard-live="true"], body[data-records-live="true"],
+body[data-analytics-live="true"], body[data-lending-live="true"],
+body:has(#sc1), body:has(#sdc1) { background: var(--sd-bg) !important; }
+
+/* Settings and Integrations use their source-page `group` primitive instead
+   of the dashboard `card` primitive. It receives the same surface and field
+   system without changing its dimensions, spacing, or page composition. */
+#sc1 .app, #sdc1 .app { background: var(--sd-bg) !important; }
+#sc1 aside, #sdc1 .side, #sc1 header, #sdc1 header { background: var(--sd-surface-2) !important; }
+#sc1 .group, #sc1 .connectcard, #sc1 .search, #sc1 .tabs,
+#sdc1 .group, #sdc1 .connectcard, #sdc1 .filters { background: var(--sd-surface) !important; }
+#sc1 input:not([type="checkbox"]):not([type="radio"]), #sc1 select,
+#sdc1 input:not([type="checkbox"]):not([type="radio"]), #sdc1 select { background: var(--sd-field) !important; }
+#sc1 .progress div, #sdc1 .progress div { background: var(--sd-progress) !important; }
+
+#ns-route-host input:not([type="checkbox"]):not([type="radio"]),
+#ns-route-host select,
+#ns-route-host textarea,
+#ns-route-host .search {
+  background: var(--sd-field) !important;
+  border-color: var(--sd-border) !important;
+  color: var(--sd-ink) !important;
+}
+
+#ns-route-host .bar,
+#ns-route-host .track,
+#ns-route-host .progress {
+  background: var(--sd-track);
+}
+
+/* ==========================================================================
+   P1: Shared Inter Typography Hierarchy & Tabular Financial Numerals
+   ========================================================================== */
+#ns-route-host,
+#ns-route-host .app,
+#native-shell,
+#sdc1auth {
+  font-family: var(--sd-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body:has(#sdc1auth),
+#sdc1auth,
+#sdc1auth .app {
+  background: #f0f2f5 !important;
+}
+
+html.dark body:has(#sdc1auth),
+html.dark #sdc1auth,
+html.dark #sdc1auth .app {
+  background: #050506 !important;
+}
+
+/* Page Headings: 20-22px, weight 650 */
+#ns-route-host .main > main > h1,
+#ns-route-host .workspace > h1,
+#ns-route-host .content > h1,
+#ns-route-host .page-title,
+#ns-route-host .title h1,
+#sdc1auth h1 {
+  font-size: 21px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.24 !important;
+}
+
+@media (max-width: 620px) {
+  #ns-route-host .main > main > h1,
+  #ns-route-host .workspace > h1,
+  #ns-route-host .content > h1,
+  #ns-route-host .page-title,
+  #ns-route-host .title h1,
+  #sdc1auth h1 {
+    font-size: 20px !important;
+  }
+}
+
+/* Card Headings: 14px, weight 600 */
+#ns-route-host .card h2,
+#ns-route-host .card h3,
+#ns-route-host .panel h2,
+#ns-route-host .panel h3,
+#ns-route-host .section-head h2,
+#ns-route-host .sd5-card-title,
+#ns-route-host .card > .row strong,
+#ns-route-host .card > .between strong {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+
+/* Body & Control Text: 13px, weight 500 */
+#ns-route-host .row,
+#ns-route-host .entry,
+#ns-route-host button,
+#ns-route-host input,
+#ns-route-host select,
+#native-shell button {
+  font-family: var(--sd-font-sans) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Secondary Labels: 11-12px, weight 450-500 */
+#ns-route-host .muted,
+#ns-route-host .sub,
+#ns-route-host .caption,
+#ns-route-host small,
+#ns-route-host .k,
+#ns-route-host .label,
+#ns-route-host .group-label,
+#ns-route-host .section-label {
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  line-height: 1.4 !important;
+}
+
+/* Financial Values: weight 600-650 + tabular numerals */
+#ns-route-host .money,
+#ns-route-host .amt,
+#ns-route-host .val,
+#ns-route-host .kpi b,
+#ns-route-host .kpi strong,
+#ns-route-host .hero-amount,
+#ns-route-host .balance-val,
+#ns-route-host .num,
+#ns-route-host [data-money],
+#sd5 .hero .amount,
+#sd5 .kpi .v,
+#m15 .amt,
+#a8 .num,
+#final6 .amt {
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1, "cv05" 1 !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em;
+}
+
+/* ==========================================================================
+   P2 & P3: Unified Micro-interactions (100ms press, 120ms hover, 0.98 scale)
+   ========================================================================== */
+#ns-route-host button,
+#native-shell button,
+#sdc1auth button,
+#ns-route-host .row[role="button"],
+#ns-route-host #sc1 .group > .row,
+#ns-route-host #sdc1 .entry,
+#native-shell .sd-dashboard-sidebar .nav,
+#native-shell .sd-dashboard-sidebar .profile,
+#native-shell .sd-dashboard-bottom button {
+  transition:
+    transform var(--sd-dur-press) var(--sd-ease),
+    background-color var(--sd-dur-hover) var(--sd-ease),
+    border-color var(--sd-dur-hover) var(--sd-ease),
+    color var(--sd-dur-hover) var(--sd-ease),
+    box-shadow var(--sd-dur-hover) var(--sd-ease),
+    opacity var(--sd-dur-hover) var(--sd-ease);
+}
+
+#ns-route-host button:not(:disabled):active,
+#native-shell button:not(:disabled):active,
+#sdc1auth button:not(:disabled):active,
+#ns-route-host #sc1 .group > .row:active,
+#ns-route-host #sdc1 .entry:active,
+#native-shell .sd-dashboard-sidebar .nav:active,
+#native-shell .sd-dashboard-sidebar .profile:active {
+  transform: scale(0.98) !important;
+}
+
+#ns-route-host button:focus-visible,
+#native-shell button:focus-visible,
+#sdc1auth button:focus-visible {
+  outline: 2px solid var(--sd-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Hover feedback on Settings rows, Integrations entries & header controls */
+#ns-route-host #sc1 .group > .row,
+#ns-route-host #sdc1 .entry {
+  min-height: 48px;
+  padding: 12px 16px;
+}
+
+/* H5 grouped row hover is owned by native-shell-preview.css. */
+
+/* P3: Animated chevron rotation on expandable controls & popovers */
+#ns-route-host [aria-expanded="true"] > svg.chev,
+#ns-route-host [aria-expanded="true"] .chev,
+#native-shell [aria-expanded="true"] > svg.chev {
+  transform: rotate(180deg);
+  transition: transform var(--sd-dur-dropdown) var(--sd-ease);
+}
+
+/* P3 & P2: Chart transitions (400ms) */
+#ns-route-host #a8 svg path,
+#ns-route-host #a8 svg rect,
+#ns-route-host #a8 svg circle,
+#ns-route-host #sd5 svg path,
+#ns-route-host #sd5 svg rect {
+  transition:
+    opacity var(--sd-dur-chart) var(--sd-ease),
+    transform var(--sd-dur-chart) var(--sd-ease),
+    fill var(--sd-dur-chart) var(--sd-ease),
+    stroke var(--sd-dur-chart) var(--sd-ease);
+}
+
+/* ==========================================================================
+   P9: Premium Adaptive Toggle Switch (44x26px, 20px thumb, 220ms)
+   ========================================================================== */
+#ns-route-host button.switch,
+#ns-route-host [role="switch"] {
+  position: relative !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background-color: var(--sd-switch-off) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: background-color var(--sd-dur-toggle) var(--sd-ease), transform var(--sd-dur-press) var(--sd-ease) !important;
+}
+
+#ns-route-host button.switch.on,
+#ns-route-host [role="switch"][aria-checked="true"] {
+  background-color: var(--sd-switch-on) !important;
+}
+
+#ns-route-host button.switch::after,
+#ns-route-host [role="switch"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.10) !important;
+  transform: translateX(0) !important;
+  transition: transform var(--sd-dur-toggle) var(--sd-ease) !important;
+}
+
+#ns-route-host button.switch.on::after,
+#ns-route-host [role="switch"][aria-checked="true"]::after {
+  transform: translateX(18px) !important;
+}
+
+/* P3 & P9: Segmented Controls (220ms smooth transition) */
+#ns-route-host .seg {
+  padding: 3px !important;
+  border-radius: 10px !important;
+  background: var(--sd-surface-2) !important;
+  border: 1px solid var(--sd-border) !important;
+  gap: 2px !important;
+}
+
+#ns-route-host .seg button {
+  min-height: 30px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  transition:
+    background-color var(--sd-dur-toggle) var(--sd-ease),
+    color var(--sd-dur-toggle) var(--sd-ease),
+    box-shadow var(--sd-dur-toggle) var(--sd-ease),
+    transform var(--sd-dur-press) var(--sd-ease) !important;
+}
+
+#ns-route-host .seg button.on,
+#ns-route-host .seg button[aria-pressed="true"] {
+  background: var(--sd-surface) !important;
+  color: var(--sd-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* ==========================================================================
+   P4: Premium Overlay, Dropdown & Menu System (12px radius, 38-40px rows, 180ms)
+   ========================================================================== */
+#ns-route-host .sd-native-header-pop,
+#ns-route-host .pop,
+#ns-route-host .menu,
+#ns-route-host .filterpop {
+  border-radius: 12px !important;
+  border: 1px solid var(--sd-border) !important;
+  background: var(--sd-surface-elevated) !important;
+  color: var(--sd-ink) !important;
+  box-shadow: var(--sd-shadow-menu) !important;
+  padding: 6px !important;
+  animation: sd-premium-pop-in var(--sd-dur-dropdown) var(--sd-ease) both !important;
+}
+
+#ns-route-host .sd-native-header-pop {
+  width: 204px !important;
+}
+
+#ns-route-host .sd-native-header-pop:focus {
+  outline: none !important;
+}
+
+#ns-route-host .sd-native-sidebar-pop {
+  width: 200px !important;
+  bottom: 62px !important;
+  left: 10px !important;
+}
+
+#ns-route-host .sd-native-header-pop button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--sd-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+}
+
+#ns-route-host .sd-native-header-pop button svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  color: var(--sd-ink-muted) !important;
+  stroke-width: 1.6 !important;
+  transition: color var(--sd-dur-hover) var(--sd-ease) !important;
+}
+
+#ns-route-host .sd-native-header-pop button:hover {
+  background: var(--sd-hover) !important;
+  color: var(--sd-accent) !important;
+}
+
+#ns-route-host .sd-native-header-pop button:hover svg {
+  color: var(--sd-accent) !important;
+}
+
+#ns-route-host .sd-native-header-pop button[data-sd-account="signout"]:hover {
+  background: rgba(201, 61, 61, 0.08) !important;
+  color: var(--sd-negative) !important;
+}
+
+#ns-route-host .sd-native-header-pop button[data-sd-account="signout"]:hover svg {
+  color: var(--sd-negative) !important;
+}
+
+#ns-route-host .sd-native-header-pop.is-closing {
+  animation: sd-premium-pop-out var(--sd-dur-dropdown) var(--sd-ease-exit) both !important;
+}
+
+/* Modals (240ms) & Bottom Sheets (280ms) */
+#ns-route-host .overlay,
+#ns-route-host .sd5-sheet-overlay,
+#ns-route-host .sd-native-confirm,
+#ns-route-host .sd-records-calendar-layer {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+#ns-route-host .sd-native-confirm-card,
+#ns-route-host .modal,
+#ns-route-host .sd-records-calendar {
+  border-radius: 16px !important;
+  border: 1px solid var(--sd-border) !important;
+  box-shadow: var(--sd-shadow-modal) !important;
+  animation: sd-premium-modal-in var(--sd-dur-modal) var(--sd-ease) both !important;
+}
+
+#ns-route-host .sheet,
+#ns-route-host .sd5-sheet {
+  border-radius: 20px 20px 0 0 !important;
+  box-shadow: var(--sd-shadow-modal) !important;
+  animation: sd-premium-sheet-in var(--sd-dur-sheet) var(--sd-ease) both !important;
+}
+
+/* ==========================================================================
+   P7: Premium Notification System (C1 Semantic Light-Tinted Surfaces, 200ms)
+   ========================================================================== */
+#ns-route-host .sd-native-toast,
+#ns-route-host .toast,
+#ns-route-host .sd5-notification {
+  --t-accent: #356c58;
+  --t-surface: #eef6f1;
+  --t-edge: #cde2d6;
+  --t-symbol: #dceee3;
+  border-radius: 12px !important;
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-edge) !important;
+  border-left: 3px solid var(--t-accent) !important;
+  box-shadow: var(--sd-shadow-toast) !important;
+  color: var(--sd-ink) !important;
+  min-height: 54px !important;
+  height: auto !important;
+  animation: sd-premium-toast-in var(--sd-dur-toast) var(--sd-ease) both !important;
+}
+
+#ns-route-host .sd-native-toast.info,
+#ns-route-host .toast.info {
+  --t-accent: #2c6496;
+  --t-surface: #eef4fb;
+  --t-edge: #cfe0f2;
+  --t-symbol: #ddebf8;
+}
+
+#ns-route-host .sd-native-toast.warning,
+#ns-route-host .toast.warning {
+  --t-accent: #9a5d14;
+  --t-surface: #fdf6ea;
+  --t-edge: #f0dbb8;
+  --t-symbol: #fae9ce;
+}
+
+#ns-route-host .sd-native-toast.error,
+#ns-route-host .toast.error {
+  --t-accent: #a33f3f;
+  --t-surface: #fdf1f1;
+  --t-edge: #f1cece;
+  --t-symbol: #f9dede;
+}
+
+html.dark #ns-route-host .sd-native-toast,
+.app.dark .sd-native-toast {
+  --t-accent: #a7d8bd;
+  --t-surface: #14221b;
+  --t-edge: #243b2f;
+  --t-symbol: #1d3328;
+}
+
+html.dark #ns-route-host .sd-native-toast.info,
+.app.dark .sd-native-toast.info {
+  --t-accent: #8fc1ef;
+  --t-surface: #141e29;
+  --t-edge: #24364a;
+  --t-symbol: #1c2c3d;
+}
+
+html.dark #ns-route-host .sd-native-toast.warning,
+.app.dark .sd-native-toast.warning {
+  --t-accent: #f0be74;
+  --t-surface: #251e12;
+  --t-edge: #42341c;
+  --t-symbol: #362a16;
+}
+
+html.dark #ns-route-host .sd-native-toast.error,
+.app.dark .sd-native-toast.error {
+  --t-accent: #ffb0aa;
+  --t-surface: #281616;
+  --t-edge: #472424;
+  --t-symbol: #3b1c1c;
+}
+
+#ns-route-host .sd-native-toast.is-closing,
+#ns-route-host .toast.is-closing {
+  animation: sd-premium-toast-out var(--sd-dur-toast) var(--sd-ease-exit) both !important;
+}
+
+#ns-route-host .sd-native-toast .toastinner {
+  padding: 10px 12px !important;
+  gap: 10px !important;
+  height: auto !important;
+}
+
+#ns-route-host .sd-native-toast .toasticon {
+  width: 30px !important;
+  height: 30px !important;
+  flex: 0 0 30px !important;
+  border-radius: 50% !important;
+  background: var(--t-symbol) !important;
+  color: var(--t-accent) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+#ns-route-host .sd-native-toast .toasticon > svg,
+#ns-route-host .sd-native-toast .toastinner > svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--t-accent) !important;
+}
+
+#ns-route-host .sd-native-toast .copy b {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--t-accent) !important;
+}
+
+#ns-route-host .sd-native-toast .count {
+  background: var(--t-accent) !important;
+}
+
+#ns-route-host .sd-native-toast .copy small {
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  color: var(--sd-ink-muted) !important;
+}
+
+#ns-route-host .sd-native-toast button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  color: var(--sd-ink-muted) !important;
+}
+
+#ns-route-host .sd-native-toast button:hover {
+  background: var(--sd-hover) !important;
+  color: var(--sd-ink) !important;
+}
+
+/* ==========================================================================
+   P5: Refined Cards, Surfaces & Optical Alignment
+   ========================================================================== */
+#ns-route-host .card,
+#ns-route-host #sc1 .group,
+#ns-route-host #sdc1 .card,
+#ns-route-host #sd5 .kpi,
+#ns-route-host #sd5 .panel,
+#ns-route-host #m15 .card,
+#ns-route-host #a8 .card,
+#ns-route-host #final6 .card {
+  border-color: var(--sd-border) !important;
+  box-shadow: var(--sd-shadow-card) !important;
+}
+
+/* ==========================================================================
+   Keyframes & Reduced Motion
+   ========================================================================== */
+@keyframes sd-premium-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sd-premium-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-3px) scale(0.97); }
+}
+
+@keyframes sd-premium-modal-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sd-premium-sheet-in {
+  from { opacity: 0.6; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sd-premium-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sd-premium-toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(6px) scale(0.97); }
+}
+
+/* ==========================================================================
+   Header Sync Icon & Apple-Level Records / Filter Transitions
+   ========================================================================== */
+#native-shell .sd-dashboard-header [data-pop="sync"] {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#native-shell .sd-dashboard-header [data-pop="sync"] svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#ns-route-host .tab,
+#ns-route-host .tabs button,
+#ns-route-host .chip,
+#ns-route-host .pill {
+  transition:
+    background-color 140ms var(--sd-ease),
+    color 140ms var(--sd-ease),
+    border-color 140ms var(--sd-ease),
+    transform var(--sd-dur-press) var(--sd-ease) !important;
+}
+
+@keyframes sd-filter-settle {
+  from { opacity: 0.72; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#ns-route-host .sd-filter-animating {
+  animation: sd-filter-settle 180ms var(--sd-ease) both !important;
+}
+
+#ns-route-host .sd-clear-data-overlay {
+  display: grid !important;
+  place-items: center !important;
+  padding: 18px !important;
+}
+
+#ns-route-host .sd-clear-data-overlay .dialog {
+  width: min(340px, 100%) !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  background: var(--sd-surface-elevated) !important;
+  border: 1px solid var(--sd-border) !important;
+  box-shadow: var(--sd-shadow-modal) !important;
+}
+
+#ns-route-host .sd-clear-points {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+  color: var(--sd-ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#ns-route-host [data-sd-clear-data] {
+  color: var(--sd-negative) !important;
+  font-weight: 600 !important;
+}
+
+#ns-route-host [data-sd-clear-confirm],
+#ns-route-host .sd-clear-data-overlay .btn.red {
+  background: #c93d3d !important;
+  border-color: #c93d3d !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html.dark #ns-route-host [data-sd-clear-confirm],
+.app.dark [data-sd-clear-confirm] {
+  background: #d94a4a !important;
+  border-color: #d94a4a !important;
+  color: #ffffff !important;
+}
+
+#ns-route-host [data-sd-clear-confirm]:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ns-route-host *,
+  #native-shell *,
+  #sdc1auth * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MPA source-boundary guard
+
+   The immutable page documents declare their preview variables late in their
+   own style blocks.  Keep the live app on the shared Y7.1 tokens even when a
+   source document is hydrated after this stylesheet.  These are variables
+   only: page geometry and page-specific layouts remain source owned.
+   -------------------------------------------------------------------------- */
+#sd5 .app, #m15 .app, #a8 .app, #final6 .app, #sc1 .app, #sdc1 .app {
+  --bg: var(--sd-bg) !important;
+  --panel: var(--sd-surface) !important;
+  --side: var(--sd-surface-2) !important;
+  --field: var(--sd-field) !important;
+  --ink: var(--sd-ink) !important;
+  --muted: var(--sd-ink-muted) !important;
+  --sub: var(--sd-ink-muted) !important;
+  --line: var(--sd-border) !important;
+  --accent: var(--sd-accent) !important;
+  --green: var(--sd-income) !important;
+  --red: var(--sd-expense) !important;
+  --blue: var(--sd-digital) !important;
+  --duo: var(--sd-selected) !important;
+  --soft: var(--sd-selected) !important;
+  --track: var(--sd-track) !important;
+  --group: var(--sd-field) !important;
+  --fill: var(--sd-track) !important;
+  --bluefill: var(--sd-track) !important;
+  --bluesoft: var(--sd-field) !important;
+  --btn: var(--sd-accent-ink) !important;
+  background-color: var(--sd-bg) !important;
+}
+
+/* The profile menu is one shared component in MPA and native-shell modes.
+   Raw source SVG rules must never determine its intrinsic size. */
+.sd-native-header-pop {
+  width: 208px !important;
+  max-width: calc(100% - 16px) !important;
+  border: 1px solid var(--sd-border, var(--line)) !important;
+  border-radius: 12px !important;
+  background: var(--sd-surface-elevated, var(--panel)) !important;
+  color: var(--sd-ink, var(--ink)) !important;
+  box-shadow: var(--sd-shadow-menu) !important;
+  padding: 6px !important;
+}
+.sd-native-header-pop button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--sd-ink, var(--ink)) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+.sd-native-header-pop button svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
+  color: var(--sd-ink-muted, var(--muted)) !important;
+  stroke-width: 1.6 !important;
+}
+.sd-native-header-pop button:hover { background: var(--sd-hover) !important; color: var(--sd-accent) !important; }
+.sd-native-header-pop button:hover svg { color: var(--sd-accent) !important; }
+.sd-native-header-pop button[data-sd-account="signout"]:hover,
+.sd-native-header-pop button[data-sd-account="signout"]:hover svg { color: var(--sd-negative) !important; }
+
+/* The literal sidebar has one SVG chevron.  The older pseudo-chevron is
+   disabled below in shared-native-ui.css, leaving this predictable control. */
+.sd-dashboard-sidebar .profile .ns-profile-chev {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  margin-left: auto !important;
+  color: var(--sd-ink-muted, var(--muted)) !important;
+  transition: transform 180ms cubic-bezier(.22,1,.36,1), color 180ms ease !important;
+}
+#sd5 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev,
+#m15 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev,
+#a8 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev,
+#final6 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev,
+#sc1 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev,
+#sdc1 .app:has(.sd-native-sidebar-pop) .sd-dashboard-sidebar .profile .ns-profile-chev {
+  transform: rotate(180deg) !important;
+  color: var(--sd-accent) !important;
+}
+
+/* P2 shared validation and confirmation surfaces. Only semantic markers are styled. */
+#ns-route-host .sd-native-confirm-card{border-radius:20px!important;animation-duration:220ms!important;background:var(--sd-surface)!important;color:var(--sd-ink)!important}
+#ns-route-host .sd-native-confirm-card h3{font-weight:650;letter-spacing:-.3px}
+#ns-route-host .sd-native-confirm-card p{color:var(--sd-ink-muted)}
+#ns-route-host .sd-native-confirm-actions button{min-height:44px;border-radius:11px}
+#ns-route-host :is(input,select,textarea)[aria-invalid="true"]{border-color:var(--sd-negative)!important}
+#ns-route-host .sd-inline-action-status{color:var(--sd-ink-muted);font-size:12px}
+#ns-route-host .sd-inline-action-status[data-tone="success"]{color:var(--sd-positive)}
+#ns-route-host .sd-inline-action-status[data-tone="error"]{color:var(--sd-negative)}
+
+
+/* iOS Safari auto-zooms controls below 16px. The production shell is
+   composed from source route roots rather than a #native-shell wrapper. */
+@media(max-width:620px){
+  html{-webkit-text-size-adjust:100%}
+  body :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"]),
+  :is(#sd5,#m15,#a8,#final6,#sc1,#sdc1) :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"]){
+    font-size:16px!important;
+  }
+}

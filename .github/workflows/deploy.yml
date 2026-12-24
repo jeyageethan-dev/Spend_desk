@@ -1,0 +1,66 @@
+name: Deploy SpendDesk production rollout to GitHub Pages
+
+# Explicit cutover only. Merging release preparation must not publish a
+# legacy/default build or accidentally enable an unready account rollout.
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 'Exact approved main commit SHA'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spenddesk-production-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Require explicit production readiness and exact commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          RELEASE_READY: ${{ vars.SPENDDESK_PRODUCTION_RELEASE_READY }}
+          WORKSPACE_ENABLED: ${{ vars.VITE_WORKSPACE_CANDIDATE }}
+          MANAGED_SHEETS_ENABLED: ${{ vars.VITE_SPENDDESK_MANAGED_SHEETS }}
+          PRODUCTION_INTEGRATIONS_ENABLED: ${{ vars.VITE_SPENDDESK_PRODUCTION_INTEGRATIONS }}
+        run: |
+          set -eu
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$RELEASE_READY" = true
+          test "$WORKSPACE_ENABLED" = true
+          test "$MANAGED_SHEETS_ENABLED" = true
+          test "$PRODUCTION_INTEGRATIONS_ENABLED" = true
+      - name: Checkout approved commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify authentication routing and type safety
+        run: |
+          node --import tsx --test tests/production-workspace-entry.test.ts tests/managed-sheets-access.test.ts tests/legacy-sheet-adoption.test.ts tests/qa-phase-2.test.ts tests/backup-schedule-regression.test.ts tests/qa-premium-sheets.test.ts tests/ledger-sync-delay.test.ts tests/manual-sheets-sync.test.ts tests/remote-adoption.test.ts
+          npm run lint
+      - name: Build production workspace entry
+        env:
+          VITE_WORKSPACE_CANDIDATE: ${{ vars.VITE_WORKSPACE_CANDIDATE }}
+          VITE_SPENDDESK_MANAGED_SHEETS: ${{ vars.VITE_SPENDDESK_MANAGED_SHEETS }}
+          VITE_SPENDDESK_PRODUCTION_INTEGRATIONS: ${{ vars.VITE_SPENDDESK_PRODUCTION_INTEGRATIONS }}
+        run: npm exec --offline -- vite build --mode production-rollout
+      - name: Deploy to existing gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean: true

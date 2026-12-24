@@ -1,0 +1,14 @@
+import WebSocket from 'ws';
+import fs from 'node:fs/promises';
+const targets=await(await fetch('http://127.0.0.1:9230/json/list')).json();
+const target=targets.find(x=>x.type==='page'&&!x.url.startsWith('chrome'));
+export const socket=new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject)});
+let id=0;const pending=new Map();export const events=[];
+socket.on('message',raw=>{const m=JSON.parse(raw);if(m.id){const p=pending.get(m.id);if(!p)return;clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}else events.push(m)});
+export const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject,timer:setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout: '+method))},15000)});socket.send(JSON.stringify({id:n,method,params}))});
+export const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+export const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
+export const go=async url=>{await send('Page.navigate',{url});await wait(1100)};
+export const shot=async file=>{const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(file,Buffer.from(r.data,'base64'))};
+await send('Page.enable');await send('Runtime.enable');await send('Network.enable');

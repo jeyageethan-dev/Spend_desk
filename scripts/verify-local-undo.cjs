@@ -1,0 +1,14 @@
+// Run: node scripts/verify-local-undo.cjs (requires project's TypeScript dev dependency).
+const assert=require('node:assert/strict'), fs=require('node:fs'), ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+const store=new Map();global.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+const {TransactionController}=require('../src/html-runtime/transaction-controller.ts');
+const {LendingController}=require('../src/html-runtime/lending-controller.ts');
+const {loadPendingSync}=require('../src/lib/pendingSync.ts');
+const {HtmlRuntimeStore}=require('../src/html-runtime/store.ts');
+let count=0;function test(name,fn){fn();console.log('PASS',name);count++;}
+const tx=(id,amount,type)=>({id,amount,type,category:'Other',notes:'',paymentMethod:'Cash',date:'2026-11-25',time:'12:00',createdAt:0});const g=tx('g',20000,'cash_added'),shop=tx('p',5000,'cash_expense'),food=tx('f',2000,'cash_expense');
+function fixture(transactions,lendItems=[]){const runtime=new HtmlRuntimeStore({workspace:{transactions,lendItems},sync:{}});const workspace={isStageDraft:()=>false,getScope:()=> 'test',persistTransactions:transactions=>runtime.update(s=>({...s,workspace:{...s.workspace,transactions}})),persistLendItems:lendItems=>runtime.update(s=>({...s,workspace:{...s.workspace,lendItems}}))};return {runtime,workspace,tc:new TransactionController(runtime,workspace),lc:new LendingController(runtime,workspace)};}
+test('single and bulk undo original IDs',()=>{store.clear();const f=fixture([g,shop,food]);f.tc.deleteMany(['p','f']);assert.equal(f.runtime.getState().workspace.transactions.length,1);f.tc.restoreDeleted([shop,food],'test');assert.equal(f.runtime.getState().workspace.transactions.length,3);const q=loadPendingSync('test');assert.equal(q.transactionDeletes.length,0);assert.equal(q.transactionUpserts.f.id,'f');assert.throws(()=>f.tc.restoreDeleted([food],'test'));assert.throws(()=>f.tc.restoreDeleted([food],'other'));});
+test('lending undo preserves linked settlement transaction',()=>{store.clear();const linked=tx('linked',500,'cash_added'),lend={id:'l',personName:'Test',amount:500,type:'lent',status:'settled',settlementTxIds:['linked'],settledAmount:500,date:'2026-11-25',thingsOrReason:'Test',createdAt:1};const f=fixture([g,linked],[lend]);f.lc.delete('l');assert.equal(f.runtime.getState().workspace.transactions.length,1);f.lc.restoreDeleted([lend],[linked],'test');assert.equal(f.runtime.getState().workspace.lendItems[0].settlementTxIds[0],'linked');assert.equal(f.runtime.getState().workspace.transactions.length,2);const q=loadPendingSync('test');assert.equal(q.lendDeletes.length,0);assert.equal(q.transactionDeletes.length,0);});
+console.log(`${count} checks passed`);

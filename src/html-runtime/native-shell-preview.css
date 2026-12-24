@@ -1,0 +1,1381 @@
+:root{--ns-bg:#E3E9E5}
+html.dark,html.sd-theme-prepaint-dark{--ns-bg:#050506}
+html,body{background:var(--ns-bg)!important}
+
+.native-shell-root{
+  /* Mirror the live Y7.1 app tokens. The persistent shell owns only chrome;
+     route visual styles continue to be owned by their existing adapters. */
+  --bg:#E3E9E5;
+  --panel:#F0F3F1;
+  --side:var(--sd-surface-2);
+  --ns-sidebar-surface:var(--sd-surface-2);
+  --ns-dock-surface:var(--sd-surface-2);
+  --ns-dock-selection:var(--sd-selected);
+  --ink:#1D1D1F;
+  --muted:#535C58;
+  --line:#CCD8D0;
+  --accent:#326B56;
+  --green:#326B56;
+  --soft:#D5E4DA;
+  --onaccent:#fff;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  font:13px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.dark .native-shell-root,
+.native-shell-root.dark{
+  --bg:#050506;
+  --panel:#101012;
+  --side:#0C0C0E;
+  --ns-sidebar-surface:var(--panel);
+  --ns-dock-surface:#101012;
+  --ns-dock-selection:#24382E;
+  --line:#303034;
+  --ink:#FAFAFA;
+  --muted:#B0B0B5;
+  --accent:#8BC4A6;
+  --green:#8BC4A6;
+  --duo:#20382D;
+  --red:#e85c5c;
+  --soft:#20382D;
+  --onaccent:#fafafa;
+  color-scheme:dark;
+}
+.native-shell-root>*{pointer-events:auto}
+.native-shell-root button{font:inherit;cursor:pointer}
+.native-shell-root svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
+
+.native-shell-root .ns-header>.sd-dashboard-header{
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  z-index:3;
+  height:52px!important;
+  min-height:52px!important;
+  box-sizing:border-box!important;
+  font-size:13px!important;
+  line-height:1!important;
+  transition:background-color .25s,color .25s;
+}
+.native-shell-root .ns-header>.sd-dashboard-header.is-subpage{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+}
+/* Contextual pages keep their brand and Back; the source has no command
+   capsule on these pages, so leave that existing behaviour unchanged. */
+.native-shell-root .ns-header>.sd-dashboard-header.is-subpage>.row:last-child{display:none!important}
+.native-shell-root .ns-subpage-back[hidden],
+.native-shell-root .ns-subpage-title[hidden]{display:none!important}
+.native-shell-root .ns-subpage-back{
+  width:34px;
+  height:34px;
+  min-width:34px;
+  min-height:34px;
+  border-radius:50%;
+  border:0;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#EDF1EF;
+  color:#192638;
+  flex-shrink:0;
+  position:relative;
+  z-index:1;
+  transition:background-color 140ms ease,transform 120ms ease;
+}
+.native-shell-root.dark .ns-subpage-back,
+.dark .native-shell-root .ns-subpage-back{
+  background:#212124;
+  color:#FAFAFA;
+}
+.native-shell-root .ns-subpage-back:hover{
+  background:#E2E8E5;
+}
+.native-shell-root.dark .ns-subpage-back:hover,
+.dark .native-shell-root .ns-subpage-back:hover{
+  background:#2B2B30;
+}
+.native-shell-root .ns-subpage-back:disabled{opacity:.45;cursor:default}
+.native-shell-root .ns-subpage-back:active{
+  transform:scale(.96);
+}
+.native-shell-root .ns-subpage-back:focus-visible{
+  outline:2px solid var(--accent,var(--green));
+  outline-offset:2px;
+}
+.native-shell-root .ns-subpage-back svg{
+  width:16px!important;
+  height:16px!important;
+  display:block;
+}
+.native-shell-root .ns-subpage-title{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:calc(100% - 104px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:center;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  font-weight:650;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  pointer-events:none;
+}
+.native-shell-root .ns-side>.sd-dashboard-sidebar{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:2;
+  background:var(--ns-sidebar-surface)!important;
+  transition:background-color .25s,color .25s;
+}
+.native-shell-root .sd-dashboard-sidebar .brand{
+  height:52px!important;
+  min-height:52px!important;
+  border-bottom:1px solid var(--line)!important;
+  box-sizing:border-box!important;
+}
+.native-shell-root .sd-dashboard-sidebar .profile .ns-profile-chev{
+  width:14px!important;
+  height:14px!important;
+  margin-left:auto;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),color .18s ease;
+}
+body:has(.native-shell-root > .sd-native-sidebar-pop) .native-shell-root .sd-dashboard-sidebar .profile .ns-profile-chev{
+  transform:rotate(180deg);
+  color:var(--accent,var(--green));
+}
+.native-shell-root .sd-dashboard-sidebar .nav:hover:not(.active),
+.native-shell-root .sd-dashboard-sidebar .profile:hover{
+  background:var(--soft);
+  color:var(--ink);
+}
+.native-shell-root .sd-dashboard-sidebar .nav:focus-visible,
+.native-shell-root .sd-dashboard-sidebar .profile:focus-visible,
+.native-shell-root .sd-dashboard-bottom button:focus-visible{
+  outline:2px solid var(--accent,var(--green));
+  outline-offset:-2px;
+}
+
+/* The persistent shell owns the desktop account card.  It must not inherit
+   the hidden source route's stacking context or overflow clipping. */
+.native-shell-root > .sd-native-sidebar-pop{
+  position:fixed!important;
+  z-index:12!important;
+  left:8px!important;
+  bottom:58px!important;
+  right:auto!important;
+  top:auto!important;
+  width:174px!important;
+  max-width:calc(100vw - 16px)!important;
+}
+
+.native-shell-root .ns-bottom-fade{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:calc(108px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(to bottom,transparent 0%,#E4E9EA 33%,#E4E9EA 100%);
+  pointer-events:none;
+  z-index:2;
+}
+.native-shell-root.dark .ns-bottom-fade,
+.dark .native-shell-root .ns-bottom-fade{
+  background:linear-gradient(to bottom,transparent 0%,#050506 33%,#050506 100%);
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom{
+  position:fixed!important;
+  left:9px!important;
+  right:9px!important;
+  bottom:calc(13px + env(safe-area-inset-bottom,0px))!important;
+  z-index:3!important;
+  height:60px!important;
+  min-height:60px!important;
+  padding:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:18px!important;
+  overflow:visible!important;
+  font:500 10.5px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>.ns-dock-svg{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  pointer-events:none!important;
+  z-index:0!important;
+  overflow:visible!important;
+}
+.native-shell-root .ns-dock-path{
+  fill:var(--ns-dock-surface);
+  stroke:var(--line);
+  stroke-width:1px;
+  transition:fill .25s,stroke .25s;
+}
+.native-shell-root.dark .ns-dock-path,
+.dark .native-shell-root .ns-dock-path{
+  stroke:#303034;
+}
+.native-shell-root .ns-nav-capsule{
+  position:absolute;
+  top:4px;
+  left:0;
+  width:40px;
+  height:28px;
+  border-radius:12px;
+  background:var(--ns-dock-selection);
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+  transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 140ms ease,background-color .25s;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button{
+  position:relative;
+  z-index:2;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  height:60px!important;
+  min-height:60px!important;
+  padding:7px 2px 6px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#647386!important;
+  font-size:10.5px!important;
+  font-weight:500!important;
+  line-height:1.1!important;
+  border-radius:14px!important;
+}
+.native-shell-root.dark .ns-bottom>.sd-dashboard-bottom>button,
+.dark .native-shell-root .ns-bottom>.sd-dashboard-bottom>button{
+  color:#99999F!important;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button svg{
+  width:20px!important;
+  height:20px!important;
+  position:relative;
+  z-index:2;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button.active{
+  color:#326B56!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+  border-top:0!important;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button.active::before,
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button.active::after{
+  display:none!important;
+  content:none!important;
+}
+.native-shell-root.dark .ns-bottom>.sd-dashboard-bottom>button.active,
+.dark .native-shell-root .ns-bottom>.sd-dashboard-bottom>button.active{
+  color:#8BC4A6!important;
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button.ns-add-btn{
+  z-index:5!important;
+  justify-content:flex-start!important;
+  padding:8px 2px 7px!important;
+  gap:7px!important;
+}
+.native-shell-root .ns-add-spacer{
+  width:20px;
+  height:20px;
+  display:block;
+  flex-shrink:0;
+}
+.native-shell-root .ns-add-circle{
+  position:absolute;
+  top:-15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#326B56;
+  color:#FFFFFF;
+  display:grid;
+  place-items:center;
+  box-shadow:0 4px 12px rgba(20,48,38,.18);
+  transition:transform 100ms cubic-bezier(.22,1,.36,1),background-color 140ms ease;
+}
+.native-shell-root .ns-add-btn:active{
+  transform:none!important;
+}
+.native-shell-root .ns-add-btn:active .ns-add-circle{
+  transform:translateX(-50%) scale(.96);
+}
+.native-shell-root .ns-bottom>.sd-dashboard-bottom>button.ns-add-btn .ns-add-circle svg{
+  width:23px!important;
+  height:23px!important;
+  stroke-width:1.65!important;
+  transition:transform 270ms cubic-bezier(.22,1,.36,1);
+}
+@media(max-width:899px){
+  .ns-route .sd-b2-stack{
+    bottom:calc(102px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+body:has(.ns-route.is-active .sd-b2-add-layer.open,.ns-route.is-active #final6 .sheet) .native-shell-root .ns-add-circle svg{
+  transform:rotate(45deg);
+}
+@media(max-width:899px){
+  .ns-route #sd5,
+.ns-route #m15,
+.ns-route #a8,
+.ns-route #final6,
+.ns-route #sdc1,
+.ns-route #sc1{
+  background:transparent!important;
+}
+.ns-route #sd5 .content,
+  .ns-route #m15 .workspace,
+  .ns-route #a8 .workspace,
+  .ns-route #final6 .content,
+  .ns-route #sdc1 .main>main,
+  .ns-route #sc1 .main>main{
+    padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+.native-shell-root .sd-dashboard-bottom button{
+  flex:1 1 0;
+  min-width:0;
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.15;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  position:relative;
+}
+.native-shell-root .sd-dashboard-bottom svg{
+  width:20px!important;
+  height:20px!important;
+  stroke-width:1.55!important;
+}
+.native-shell-root .sd-dashboard-bottom .active{
+  color:var(--accent,var(--green));
+  font-weight:600;
+}
+.native-shell-root .sd-dashboard-bottom .active::before{
+  content:"";
+  position:absolute;
+  top:0;
+  width:22px;
+  height:2px;
+  background:var(--accent,var(--green));
+}
+body:has(.ns-route.is-active .sd-b2-add-layer.open) .native-shell-root [data-pop="add"] svg{
+  transform:rotate(45deg);
+  transition:transform 270ms cubic-bezier(.22,1,.36,1);
+}
+
+@media(max-width:620px){
+  .native-shell-root .ns-side{display:none!important}
+  .native-shell-root .ns-header>.sd-dashboard-header{
+    height:52px!important;
+    min-height:52px!important;
+    padding:0 12px!important;
+    left:0!important;
+  }
+  .native-shell-root .sd-dashboard-header .plain{width:40px;height:44px;padding:0}
+  .native-shell-root .sd-dashboard-header .row{gap:3px}
+  .native-shell-root .sd-dashboard-header .desktoponly{display:none!important}
+  .ns-route #sd5 .sd-dashboard-bottom,
+  .ns-route #m15 .sd-dashboard-bottom,
+  .ns-route #a8 .sd-dashboard-bottom{
+    position:relative!important;
+    left:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    z-index:auto!important;
+  }
+}
+
+@media(max-width:899px){
+  .native-shell-root .ns-header>.sd-dashboard-header.is-subpage>.row:first-child{flex-shrink:0}
+  .native-shell-root .ns-subpage-title{
+    position:static;transform:none;left:auto;max-width:none;min-width:0;
+    flex:1;text-align:right;
+  }
+  .ns-route .app>.side,
+  .ns-route .app>.sidebar,
+  .ns-route .app>.sd-dashboard-sidebar{
+    display:none!important;
+  }
+}
+
+@media(min-width:621px) and (max-width:899px){
+  .native-shell-root .ns-side{display:none!important}
+  .native-shell-root .ns-bottom{display:block!important}
+  .native-shell-root .ns-header>.sd-dashboard-header{
+    height:52px!important;
+    min-height:52px!important;
+    padding:0 15px!important;
+    left:0!important;
+  }
+}
+
+@media(min-width:900px){
+  .native-shell-root .ns-bottom{display:none!important}
+  .native-shell-root .ns-side{display:block!important}
+  .native-shell-root .ns-header>.sd-dashboard-header{
+    height:52px!important;
+    min-height:52px!important;
+    padding:0 15px!important;
+    left:220px!important;
+  }
+  .ns-route .app>.sd-dashboard-sidebar,
+  .ns-route .app>.side,
+  .ns-route .app>.sidebar{
+    width:220px!important;
+    min-width:220px!important;
+  }
+  .native-shell-root .sd-dashboard-header>.row:first-child{display:none!important}
+  .native-shell-root .sd-dashboard-header>.row:last-child{margin-left:auto!important}
+  .native-shell-root .sd-dashboard-header [data-pop="account"]{display:none!important}
+}
+
+#ns-route-host,
+#ns-route-host #sd5,
+#ns-route-host #m15,
+#ns-route-host #a8,
+#ns-route-host #final6,
+#ns-route-host #sdc1,
+#ns-route-host #sc1{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+
+#ns-route-host{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  background:transparent;
+}
+/* One persistent shell layer contract. The route retains ownership of its
+   modal DOM/handlers; only the route stacking order changes. Filter the actual
+   fixed chrome elements, never their wrappers (a filtered wrapper changes the
+   containing block of fixed descendants and moves the rail/dock). */
+html.sd-shell-overlay-active:not(.sd-shell-native-toplayer) #ns-route-host{z-index:30}
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell .ns-header>.sd-dashboard-header,
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell .ns-side>.sd-dashboard-sidebar,
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell .ns-bottom>.sd-dashboard-bottom,
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell .ns-bottom>.ns-bottom-fade,
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell > .sd-native-header-pop,
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-background]{
+  filter:blur(6px)!important;
+  pointer-events:none!important;
+}
+/* Background content and chrome use the same explicit blur, so the first
+   backdrop only supplies the tint. Subsequent confirmation layers blur their
+   parent modal, not the shell wrappers. */
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-backdrop]{
+  background:var(--sd-backdrop)!important;
+  backdrop-filter:blur(6px)!important;
+  -webkit-backdrop-filter:blur(6px)!important;
+}
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-backdrop="base"]{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.ns-route{
+  position:absolute;
+  inset:0;
+  display:none;
+}
+.ns-route.is-active{display:block!important}
+
+.ns-route #sd5,
+.ns-route #m15,
+.ns-route #a8,
+.ns-route #final6,
+.ns-route #sdc1,
+.ns-route #sc1,
+.ns-route .app{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+}
+.ns-route .app,
+html.sd-theme-prepaint-dark #ns-route-host .ns-route .app{
+  border:0!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  isolation:auto!important;
+  max-width:none!important;
+  background:transparent!important;
+  pointer-events:none;
+}
+.ns-route .app>:not(.sd-dashboard-sidebar):not(.side):not(.sidebar):not(.main){
+  pointer-events:auto;
+}
+.ns-route .app>.main,
+html.sd-theme-prepaint-dark #ns-route-host .ns-route .app>.main{
+  background:transparent!important;
+  pointer-events:none;
+}
+.ns-route #sdc1 .main>header:has(.back),
+.ns-route #sc1 .main>header:has(.back){
+  margin-top:0!important;
+  height:52px!important;
+  min-height:52px!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.ns-route #sdc1 .main>header:has(.back)~main h1,
+.ns-route #sc1 .main>main h1,
+.ns-route.ns-from-settings #sdc1 .main>main h1{
+  display:none!important;
+}
+.ns-route #sc1 .main>header:has(.back)~main .heading:has(h1){
+  justify-content:flex-end!important;
+}
+.ns-route .app>.main>:not(.sd-dashboard-header):not(.header:not(:has(.back))):not(.sd-dashboard-bottom):not(.tabs):not(.sd-integrations-bottom):not(.sd-settings-bottom){
+  pointer-events:auto;
+}
+.ns-route #sd5,
+.ns-route #m15,
+.ns-route #a8,
+.ns-route #final6,
+.ns-route #sdc1,
+.ns-route #sc1{
+  background:transparent!important;
+}
+.ns-route #sd5 .content,
+.ns-route #m15 .workspace,
+.ns-route #a8 .workspace,
+.ns-route #final6 .content,
+.ns-route #sdc1 .main>main,
+.ns-route #sc1 .main>main{
+  background:transparent!important;
+}
+/* Unified Global Backdrop & Centered Confirmations */
+.ns-route #sd5 .overlay,
+.ns-route #sd5 .sd5-sheet-overlay,
+.ns-route #sd5 .sd5-photo-overlay,
+.ns-route #sd5 .sd5-calendar-layer,
+.ns-route #sd5 .sd5-delete-confirm,
+.ns-route #m15 .veil,
+.ns-route #m15 .modal,
+.ns-route #a8 .overlay,
+.ns-route #final6 .overlay,
+.ns-route #final6 .caloverlay,
+.ns-route #sdc1 .overlay,
+.ns-route #sc1 .overlay,
+.ns-route .sd-records-calendar-layer:not(.sd-records-calendar-dropdown-layer),
+.ns-route .sd-native-confirm{
+  position:fixed!important;
+  inset:0!important;
+}
+.ns-route #sd5 .sd5-delete-confirm,
+.ns-route #sc1 .layer .overlay,
+.ns-route #sdc1 .layer .overlay,
+.ns-route .sd-records-calendar-layer:not(.sd-records-calendar-dropdown-layer),
+.ns-route .sd-native-confirm{
+  z-index:65!important;
+  display:grid!important;
+  place-items:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:18px!important;
+}
+.ns-route #sd5 .sd5-delete-dialog,
+.ns-route #sdc1 .layer .sheet,
+.ns-route #sdc1 .layer .dialog,
+.ns-route #sc1 .layer .sheet,
+.ns-route #sc1 .layer .dialog{
+  position:relative!important;
+  inset:auto!important;
+  width:min(340px,100%)!important;
+  max-width:100%!important;
+  margin:0!important;
+  border-radius:16px!important;
+  animation:sd-premium-modal-in 240ms cubic-bezier(.22,1,.36,1) both!important;
+}
+.ns-route .tabs.bottom,
+.ns-route .sd-dashboard-bottom,
+.ns-route .sd-integrations-bottom,
+.ns-route .sd-settings-bottom{
+  display:none!important;
+}
+.ns-route .app>.side,
+.ns-route .app>.sidebar,
+.ns-route .app>.sd-dashboard-sidebar,
+.ns-route .app>.main>.header:not(:has(.back)),
+.ns-route .app>.main>.sd-dashboard-header{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+.ns-route #sd5 .pop{z-index:35!important}
+.ns-route #m15 .menu{z-index:35!important}
+.ns-route #sd5 .sd5-sheet-overlay{z-index:55!important}
+.ns-route #sd5 .sd5-record-sheet{z-index:60!important}
+.ns-route #m15 .management{position:relative!important;z-index:25!important}
+.ns-route #m15 .veil{z-index:50!important}
+.ns-route #m15 .sheet{z-index:55!important}
+.ns-route #m15 .modal{z-index:65!important}
+.ns-route #m15 .toast{z-index:120!important}
+.ns-route #a8 .overlay{z-index:55!important}
+.ns-route #final6 .menu{z-index:35!important}
+.ns-route #final6 .overlay,.ns-route #final6 .caloverlay{z-index:50!important}
+.ns-route #final6 .sheet,.ns-route #final6 .caldialog{z-index:55!important}
+.ns-route #sdc1 .overlay{z-index:50!important}
+.ns-route #sdc1 .toast{z-index:120!important}
+.ns-route #sc1 .overlay{z-index:50!important}
+.ns-route #sc1 .toast{z-index:120!important}
+/* Shared destructive/settlement confirmations sit above source details and
+   calendars while retaining their original route-owned event handlers. */
+#ns-route-host .ns-route .sd-native-confirm{z-index:160!important}
+
+/* One calendar geometry, based on the working Settings/Integrations surface. */
+#ns-route-host .ns-route .sd-records-calendar-layer:not(.sd-records-calendar-dropdown-layer){display:grid!important;place-items:center!important;padding:8px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar{
+  box-sizing:border-box!important;width:min(296px,calc(100vw - 32px))!important;max-width:100%!important;
+  padding:18px 16px 14px!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;
+  margin:0!important;border-radius:14px!important;
+}
+#ns-route-host .ns-route .sd-records-calendar-layer:not(.sd-records-calendar-dropdown-layer) .sd-records-calendar{position:relative!important;inset:auto!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .row{display:flex!important;align-items:center!important;justify-content:space-between!important;height:30px!important;gap:8px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar strong{font-size:13px!important;white-space:nowrap!important;flex:1;text-align:center}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .tool{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;flex:none!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .tool svg{width:19px!important;height:19px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;margin:12px 0 10px!important;text-align:center}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .days>span{display:grid!important;place-items:center!important;height:24px!important;padding:0!important;font-size:10px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .days button{height:28px!important;min-height:28px!important;padding:0!important;border-radius:6px!important;font-size:12px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .clear{padding:4px 0!important;font-size:12px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:12px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .actions button{height:42px!important;min-height:42px!important;font-size:13px!important;border-radius:7px!important}
+/* Position the shell-owned account menu for both trigger variants. */
+#native-shell > .sd-native-header-pop:not(.sd-native-sidebar-pop){position:fixed;top:57px;right:8px;z-index:12;max-width:calc(100vw - 16px)}
+#native-shell .sd-dashboard-sidebar .profile[aria-expanded="true"] .ns-profile-chev{transform:rotate(180deg)}
+#native-shell .sd-dashboard-sidebar .profile[aria-expanded="false"] .ns-profile-chev{transform:none}
+/* Preserve the approved dock and floating Add; align the four regular groups. */
+#native-shell .ns-bottom > .sd-dashboard-bottom > button:not(.ns-add-btn){justify-content:center!important;align-self:stretch!important;padding:8px 2px 8px!important;margin:0!important;transform:none}
+#native-shell .ns-nav-capsule{top:8px}
+#ns-route-host .sd-native-confirm-card h3{line-height:1.3}
+#ns-route-host .sd-native-confirm-actions button{font-family:inherit;font-size:13px;font-weight:600}
+#ns-route-host #final6 .toolbar[hidden]{display:none!important}
+#ns-route-host #final6 .sd-lending-selection-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ns-route-host #final6 .sd-lending-selection-head .clear{background:transparent;border:0;color:var(--accent);font-size:12px;min-height:36px}
+#ns-route-host #final6 .sd-lending-management .selectedtotals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#ns-route-host #final6 .sd-lending-management .right{text-align:right}
+
+@keyframes ns-enter{from{opacity:.78;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .ns-route.is-active #sd5 .content,
+  .ns-route.is-active #m15 .workspace,
+  .ns-route.is-active #a8 .workspace,
+  .ns-route.is-active #final6 .content,
+  .ns-route.is-active #sdc1 .main>main,
+  .ns-route.is-active #sc1 .main>main,
+  .native-shell-root .sd-dashboard-sidebar .profile::after,
+  .native-shell-root .ns-header>.sd-dashboard-header .plain,
+  .native-shell-root .ns-subpage-back,
+  .native-shell-root .ns-nav-capsule,
+  .native-shell-root .ns-add-circle,
+  .native-shell-root .ns-add-circle svg{
+    animation:none!important;
+    transition:none!important;
+  }
+  .native-shell-root [data-pop="add"] svg{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
+/* The persistent shell's final motion rules must also win over shared premium modal rules. */
+@media (prefers-reduced-motion: reduce) {
+  #ns-route-host .ns-route .sd-records-calendar-layer,
+  #ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar,
+  #ns-route-host .ns-route .sd-native-confirm,
+  #ns-route-host .ns-route .sd-native-confirm-card,
+  #ns-route-host .ns-route .sheet,
+  #ns-route-host .ns-route .sd5-sheet,
+  #ns-route-host .ns-route .dialog,
+  #native-shell > .sd-native-header-pop {animation:none!important;transition:none!important}
+}
+
+/* Native top layer: one viewport backdrop, above the actual persistent chrome.
+   Route-owned nodes retain event delegation and inherited design tokens. */
+html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="backdrop"]{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;box-sizing:border-box!important;
+  margin:0!important;border:0!important;background:transparent!important;color:inherit;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible;
+}
+html.sd-shell-native-toplayer [data-ns-toplayer="backdrop"]::backdrop{
+  background:rgba(25,38,56,.24);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+html.dark.sd-shell-native-toplayer [data-ns-toplayer="backdrop"]::backdrop{
+  background:rgba(0,0,0,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"]{
+  position:fixed!important;margin:0!important;left:auto;right:0;top:0;bottom:0;
+  max-width:100vw!important;box-sizing:border-box!important;
+}
+html.sd-shell-native-toplayer [data-ns-toplayer="foreground"]::backdrop,
+html.sd-shell-native-toplayer [data-ns-toplayer="add"]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="add"]{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;padding:0!important;background:transparent!important;overflow:visible}
+@media(max-width:899px){
+  html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet{
+    top:auto!important;bottom:0!important;left:50%!important;right:auto!important;
+    width:min(520px,100vw)!important;max-height:calc(94dvh - env(safe-area-inset-top,0px))!important;
+    translate:-50% 0;overflow:auto;overscroll-behavior:contain;
+  }
+}
+@media(max-width:620px){html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet{width:100vw!important}}
+/* Compact shared confirmations, record identity kept separate from action copy. */
+#ns-route-host .sd-native-confirm-card{box-sizing:border-box;width:min(320px,calc(100vw - 36px))!important;padding:20px!important;max-height:calc(100dvh - 36px);overflow:auto}
+#ns-route-host .sd-native-confirm-card h3{font-size:16px!important;font-weight:650!important;line-height:1.3;margin:0 0 10px!important}
+#ns-route-host .sd-native-confirm-card .sd-confirm-identity{background:var(--sd-field);border:1px solid var(--sd-border);border-radius:8px;padding:10px 12px;margin:0 0 10px;color:var(--sd-ink);font:600 13px/1.4 var(--sd-font-sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ns-route-host .sd-native-confirm-card p{font-size:13px!important;line-height:1.45!important;color:var(--sd-ink-muted)!important}
+#ns-route-host .sd-native-confirm-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#ns-route-host .sd-native-confirm-actions button{min-height:44px;white-space:normal}
+#ns-route-host .sd-native-confirm-actions [data-sd-confirm="confirm"]{color:var(--sd-accent-ink)!important;background:var(--sd-accent)!important}
+#ns-route-host .sd-native-confirm-card.is-destructive [data-sd-confirm="confirm"]{background:#A82F2F!important;color:#fff!important;border-color:#A82F2F!important}
+/* Both record types use one native-style bottom selection management bar. */
+#ns-route-host :is(#sd5,#m15,#final6) .main>.sd-bulk-management{box-sizing:border-box;flex:none;margin:0!important;padding:12px 16px 14px!important;background:var(--sd-surface)!important;border-top:1px solid var(--sd-border);color:var(--sd-ink);z-index:4;animation:none!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto 10px!important;text-align:left}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals>div{min-width:0}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals>div+div{padding-left:14px;border-left:1px solid var(--sd-border);text-align:right}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .label{font:500 12px/1.3 var(--sd-font-sans);color:var(--sd-ink-muted)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals strong{display:block;font:650 15px/1.4 var(--sd-font-sans)!important;font-variant-numeric:tabular-nums;margin-top:3px;color:var(--sd-ink)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals strong.income{color:var(--sd-income)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:1200px;margin:auto}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-actions button{width:100%;min-height:44px;margin:0;border:1px solid var(--sd-border);border-radius:8px;background:transparent;color:var(--sd-ink);font:600 13px/1.2 var(--sd-font-sans);display:flex;align-items:center;justify-content:center;gap:6px}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-actions .bulkbutton{color:var(--sd-negative)!important;border-color:color-mix(in srgb,var(--sd-negative) 42%,var(--sd-border))!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-actions .bulkbutton:disabled{opacity:.5;cursor:not-allowed}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-actions .bulkbutton:not(:disabled):hover{background:color-mix(in srgb,var(--sd-negative) 8%,transparent)!important}
+@media(max-width:899px){#ns-route-host :is(#sd5,#m15,#final6) .main:has(>.sd-bulk-management)>.sd-bulk-management{margin-bottom:calc(83px + env(safe-area-inset-bottom,0px))!important}#ns-route-host #m15 .main:has(>.sd-bulk-management)>.workspace,#ns-route-host #final6 .main:has(>.sd-bulk-management)>.content{padding-bottom:12px!important}}
+#ns-route-host #final6 .sd-lending-detail-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+#ns-route-host #final6 .sd-lending-detail-actions button{min-height:44px;margin:0!important;width:100%;font-size:12px!important;border-radius:8px!important;display:flex;align-items:center;justify-content:center;gap:6px}
+#ns-route-host #final6 .sd-lending-detail-actions [data-act="sms"]{grid-column:1/-1}
+#ns-route-host #final6 .sd-lending-detail-actions [data-sd-lend-delete]{color:var(--sd-negative)!important;background:transparent!important;border:1px solid color-mix(in srgb,var(--sd-negative) 42%,var(--sd-border))!important}
+#ns-route-host #final6 .sd-lending-detail-actions [data-sd-lend-delete] svg{width:16px;height:16px}
+/* Same date heading and minimum useful day target on every route. */
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar{width:min(320px,calc(100vw - 32px))!important;min-width:0!important;padding:18px 16px 16px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .row{display:grid!important;grid-template-columns:30px minmax(0,1fr) 30px!important;gap:8px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .row strong{white-space:nowrap!important;min-width:0;text-align:center;font-size:14px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .days button{height:34px!important;min-height:34px!important;font-size:13px!important}
+#ns-route-host .ns-route .sd-records-calendar-layer .sd-records-calendar .actions button{height:44px!important;min-height:44px!important}
+/* Align comparable primary page titles without changing Analytics grid or settings subpages. */
+#ns-route-host #m15 .workspace-inner>.row.between>.heading,#ns-route-host #final6 .periodhead>h2,#ns-route-host #a8 .inner>.row.between h2{font:650 18px/1.3 var(--sd-font-sans)!important;letter-spacing:-.02em!important}
+/* Center using independent translate, not source keyframes which reset the
+   centering transform during reduced motion or a generic sheet animation. */
+@media(min-width:900px){
+  html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet{
+    top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+    margin:0!important;height:auto!important;max-height:84dvh!important;
+    translate:-50% -50%;transform:none!important;overflow:auto!important;
+    border-radius:18px!important;animation:ns-top-dialog-in 220ms var(--sd-ease) both!important;
+  }
+}
+@keyframes ns-top-dialog-in{from{opacity:0;scale:.98}to{opacity:1;scale:1}}
+@media(max-width:899px){
+  html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet{
+    left:0!important;right:0!important;margin-inline:auto!important;translate:none;
+    transform:none;animation:ns-top-sheet-in 280ms var(--sd-ease) both!important;
+  }
+  html.sd-shell-native-toplayer #ns-route-host #final6 [data-ns-toplayer="foreground"].sheet{
+    height:auto!important;min-height:0!important;max-height:calc(94dvh - env(safe-area-inset-top,0px))!important;
+    overflow-y:auto!important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+@keyframes ns-top-sheet-in{from{opacity:.8;translate:0 24px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet{animation:none!important}}
+/* Remove the hidden legacy mobile dock's reserved height in the L7 main area. */
+#ns-route-host .ns-route #final6 .main>.bottom{display:none!important}
+/* Keep the same exterior canvas and horizontal rhythm across the six routes.
+   The existing internal grids, max-width cap and financial components remain. */
+#ns-route-host{--ns-page-gutter:20px;--ns-page-cap:1220px}
+@media(max-width:620px){#ns-route-host{--ns-page-gutter:14px}}
+#ns-route-host .ns-route :is(#sd5 .main>.content,#m15 .main>.workspace,#a8 .main>.workspace,#final6 .main>.content,#sdc1 .main>main,#sc1 .main>main){
+  box-sizing:border-box!important;width:100%!important;max-width:var(--ns-page-cap)!important;
+  margin-inline:auto!important;padding-inline:var(--ns-page-gutter)!important;
+  scrollbar-width:thin;scrollbar-gutter:stable both-edges;
+}
+#ns-route-host .ns-route :is(#m15 .workspace-inner,#a8 .workspace>.inner){width:100%!important;max-width:none!important;margin-inline:auto!important}
+#ns-route-host #final6 .sd-lending-selected{background:var(--sd-selected)!important;border-color:var(--sd-border)!important}
+/* The persistent header already owns its reserved row; do not reserve it twice. */
+#ns-route-host .ns-route #final6 .app.mobile>.main{height:100%!important;min-height:0!important}
+#ns-route-host .ns-route :is(#sd5,#m15,#a8,#final6,#sdc1,#sc1) .app>.main>:is(.sd-dashboard-bottom,.tabs.bottom,.sd-settings-bottom,.sd-integrations-bottom){display:none!important}
+#ns-route-host .ns-route :is(#sc1,#sdc1) .main>main>h1,#ns-route-host .ns-route :is(#sc1,#sdc1) .main>main>.heading>h1{font:650 18px/1.3 var(--sd-font-sans)!important;letter-spacing:-.02em!important}
+/* V1.09 approved B1.1 / M-Premium refinements. Scope to persistent shell. */
+#ns-route-host #sd5 .main>.sd-bulk-management{position:relative;inset:auto;z-index:4;box-shadow:none;flex:0 0 auto;max-width:none;width:100%}
+#ns-route-host :is(#sd5,#m15,#final6) .main>.sd-bulk-management{background:var(--sd-surface-2)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .selectedtotals strong.expense{color:var(--sd-negative)!important}
+#ns-route-host #final6 .sd-bulk-management .selectedtotals strong.borrowed{color:var(--sd-digital)!important}
+#ns-route-host #m15 .sd-bulk-management .selectedtotals>div:last-child strong{color:var(--sd-negative)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .sd-bulk-actions button{font-weight:600;transition:background-color 160ms ease,border-color 160ms ease,scale 120ms ease}
+#ns-route-host :is(#sd5,#m15,#final6) .sd-bulk-management .sd-bulk-actions button:active:not(:disabled){scale:.985}
+#ns-route-host #sd5 .main:has(>.sd-bulk-management)>.content{padding-bottom:12px!important}
+#ns-route-host #final6{--sd-lend-tint:#D5E4DA;--sd-borrow-tint:#D6E2EC;--sd-lend-button:#D5E4DA;--sd-borrow-button:#CADBE8}
+html.dark #ns-route-host #final6{--sd-lend-tint:#20382D;--sd-borrow-tint:#203343;--sd-lend-button:#20382D;--sd-borrow-button:#294356}
+#ns-route-host #final6 .amountfield{background:var(--sd-lend-tint)!important}
+#ns-route-host #final6 .amountfield.borrow{background:var(--sd-borrow-tint)!important}
+#ns-route-host #final6 .amountfield input[name="amount"]{appearance:textfield;-moz-appearance:textfield;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--sd-ink)!important;min-height:38px;line-height:1.3;outline-offset:3px;border-radius:6px}
+#ns-route-host #final6 .amountfield input[name="amount"]::-webkit-inner-spin-button,#ns-route-host #final6 .amountfield input[name="amount"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#ns-route-host #final6 .amountfield input[name="amount"]:focus-visible{outline:2px solid var(--sd-accent)!important}
+#ns-route-host #final6 .summary [data-form="Lent"]{background:var(--sd-lend-button)!important;color:var(--sd-income)!important;border:1px solid color-mix(in srgb,var(--sd-income) 22%,transparent)!important}
+#ns-route-host #final6 :is(.summary,.actions) [data-form="Borrowed"]{background:var(--sd-borrow-button)!important;color:var(--sd-digital)!important;border:1px solid color-mix(in srgb,var(--sd-digital) 24%,transparent)!important}
+#ns-route-host #final6 .amountfield.borrow .label{color:var(--sd-digital)!important}
+#ns-route-host #final6 .sheet:has(.amountfield.borrow) button[type="submit"]{background:#456681!important;border-color:#456681!important;color:#fff!important}
+html.dark #ns-route-host #final6 .sheet:has(.amountfield.borrow) button[type="submit"]{background:#9EBBD5!important;border-color:#9EBBD5!important;color:#101820!important}
+#ns-route-host .ns-route .sd-bulk-management,#ns-route-host .ns-route .sd-native-confirm-card,#ns-route-host .ns-route .sd-records-calendar{will-change:auto}
+#ns-route-host :is(#sd5,#m15,#a8,#final6,#sdc1,#sc1) :is(.progress,.track,.bar)>:is(i,div,span)[style*="width"]{transition:width 560ms cubic-bezier(.22,1,.36,1)}
+@keyframes sd109-bulk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ns-route-host .ns-route :is(button,.tool):not([disabled]){ -webkit-tap-highlight-color:transparent; }
+#ns-route-host .ns-route [data-sd109-closing="true"] :is(button,input,textarea,select){pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#ns-route-host .ns-route :is(.progress,.track,.bar)>*{transition:none!important}}
+
+/* V1.10: canonical-size anchored range calendars, no route/shell layout changes. */
+#ns-route-host .ns-route .sd-records-calendar-dropdown-layer{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  margin:0!important;border:0!important;max-width:none!important;max-height:none!important;
+  display:block!important;padding:0!important;background:transparent!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;
+}
+#ns-route-host .ns-route .sd-records-calendar-dropdown-layer::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+#ns-route-host .ns-route .sd-records-calendar-dropdown-layer .sd-records-calendar{
+  position:absolute!important;max-height:calc(100dvh - 16px)!important;transform-origin:top right;
+  animation:sd110-calendar-in 180ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes sd110-calendar-in{from{opacity:0;transform:translateY(-5px) scale(.99)}to{opacity:1;transform:none}}
+#ns-route-host .ns-route .sd-records-calendar [data-sd-day]{transition:background-color 140ms ease,color 140ms ease;}
+/* Only the exiting foreground stops its entry animation. Keep the veil until
+   the source owner has finished the same close operation. */
+html #ns-route-host .ns-route [data-sd110-exit]{animation:none!important;transition:none!important;pointer-events:none!important}
+html #ns-route-host .ns-route [data-sd110-backdrop-exit]::backdrop{animation:sd110-veil-out var(--sd110-exit-duration,200ms) ease-out both}
+@keyframes sd110-veil-out{to{opacity:0}}
+/* Uniform native record-search component; scoped to the three record lists. */
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search:not([hidden]){display:flex!important;align-items:center;gap:9px;box-sizing:border-box;width:100%;height:42px;min-height:42px;padding:0 11px!important;margin:10px 0!important;border:1px solid var(--sd-border)!important;border-radius:9px!important;background:var(--sd-field)!important;color:var(--sd-ink-muted);}
+#ns-route-host #sd5 .sd110-search:not(.is-open){display:none!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search:focus-within{border-color:var(--sd-accent)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search>svg{width:17px;height:17px;flex:none;stroke-width:1.6}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search input{flex:1;min-width:0;width:100%;height:100%;border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;padding:0!important;font:400 13px/1.4 var(--sd-font-sans)!important;color:var(--sd-ink)!important}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search .sd110-search-clear{display:grid!important;place-items:center;flex:none;width:32px;height:32px;min-height:32px;padding:0!important;border:0!important;background:transparent!important;color:var(--sd-ink-muted)!important;border-radius:7px}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search .sd110-search-clear svg{width:15px;height:15px;stroke-width:1.6}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search .sd110-search-clear:focus-visible{outline:2px solid var(--sd-accent)}
+#ns-route-host :is(#sd5,#m15,#final6) .sd110-search .sd110-search-clear[hidden]{display:none!important}
+#ns-route-host .ns-route .sd110-filter-active{background:var(--sd-selected)!important;color:var(--sd-accent)!important;border-radius:7px}
+#ns-route-host .ns-route .sd110-empty{display:grid;justify-items:center;gap:6px;padding:24px 12px!important;text-align:center;color:var(--sd-ink-muted);font-size:12px;line-height:1.5}
+#ns-route-host .ns-route .sd110-empty strong{color:var(--sd-ink);font-size:13px;font-weight:600}
+#ns-route-host .ns-route :is(.sd-native-confirm-actions button,.c1x-btn,.sheet .actions button,.sd-bulk-actions button):not([disabled]){transition:background-color 150ms ease,border-color 150ms ease,scale 120ms ease}
+#ns-route-host .ns-route :is(.sd-native-confirm-actions button,.c1x-btn,.sheet .actions button,.sd-bulk-actions button):active:not([disabled]){scale:.98}
+#ns-route-host .ns-route :is(input,textarea,select):focus-visible{outline:2px solid var(--sd-accent);outline-offset:2px}
+@media(max-width:899px){#ns-route-host .ns-route :is(.sheet,.c1x-sheet,.sd5-record-sheet){scroll-padding-bottom:76px;overscroll-behavior:contain}}
+@media(prefers-reduced-motion:reduce){#ns-route-host .ns-route :is(.sd-records-calendar,.sd110-search,.sd110-empty){animation:none!important;transition:none!important}html #ns-route-host .ns-route [data-sd110-backdrop-exit]::backdrop{animation:none!important}}
+#ns-route-host :is(#m15,#final6) .sd110-search :is([data-qclear],[data-act="clearsearch"]){display:none!important}
+#ns-route-host .sd110-empty-icon svg{width:23px;height:23px;color:var(--sd-ink-muted)}
+
+/* V1.11: Records source keeps its veil/sheet mounted. Once the single native
+   exit commits .open=false, the old 320ms M15 transition must never paint
+   the sheet at its fallback right/bottom position after top-layer removal. */
+html[data-native-shell-preview="true"] #ns-route-host #m15 .app:not(.open) > :is(.sheet,.veil){
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  animation:none!important;transition:none!important;pointer-events:none!important;
+}
+
+/* V1.12 native polish. Header identity, date position and layout unchanged. */
+#native-shell [data-sd112-sync="queued"]{color:var(--sd-ink-muted,#535C58)}
+#native-shell [data-sd112-sync="syncing"]{color:var(--sd-digital,#456681)}
+#native-shell [data-sd112-sync="offline"]{color:#88601F}
+html.dark #native-shell [data-sd112-sync="offline"]{color:#E4C28A}
+#native-shell [data-sd112-sync="error"]{color:var(--sd-negative,#A04B45)}
+#native-shell [data-sd112-sync="syncing"] svg{animation:sd112-sync-spin 1.2s linear infinite;transform-origin:center}
+@keyframes sd112-sync-spin{to{transform:rotate(360deg)}}
+#ns-route-host .ns-route :is(.summary,.a8-overview-surface,#p13 .metrics) :is(.money,.amount,.net,.value){font-variant-numeric:tabular-nums}
+#ns-route-host .ns-route :is(.workspace,.content,.main>main){overscroll-behavior-y:contain;scroll-padding-block:12px}
+#ns-route-host .ns-route :is(.periodtabs,.period-compact,.period,.tabs) button{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+#ns-route-host .ns-route :is(.sheet,.dialog,.c1x-sheet,.sd5-record-sheet) :is(input,textarea,select){scroll-margin-block:16px}
+@media(max-width:899px){
+  #ns-route-host .ns-route :is(.sheet,.dialog,.c1x-sheet,.sd5-record-sheet):has(:is(input,textarea,select):focus){max-height:calc(var(--sd112-visible-height,100dvh) - 16px)!important;scroll-padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){#native-shell [data-sd112-sync="syncing"] svg{animation:none!important}#ns-route-host .ns-route :is(.periodtabs,.period-compact,.period,.tabs) button{transition:none!important}}
+
+@media(max-width:899px){
+html.sd-shell-native-toplayer #ns-route-host .ns-route [data-ns-toplayer="foreground"].sheet:has(:is(input,textarea,select):focus),
+html.sd-shell-native-toplayer #ns-route-host #final6 [data-ns-toplayer="foreground"].sheet:has(:is(input,textarea,select):focus){bottom:var(--sd112-keyboard,0px)!important;max-height:min(94dvh,calc(var(--sd112-visible-height,100dvh) - 16px))!important}
+}
+
+/* V1.15.5: dashboard children are inside promoted backdrop, whereas Records/Lending are sibling popovers. Never inherit right/bottom desktop sheet positioning. */
+@media(min-width:900px){
+html #ns-route-host .ns-route #sd5 :is(.overlay,.sd5-sheet-overlay){display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;box-sizing:border-box!important;}
+html #ns-route-host .ns-route #sd5 :is(.overlay .c1x-sheet,.sd5-sheet-overlay .sd5-record-sheet){position:relative!important;inset:auto!important;margin:auto!important;translate:none;transform:none!important;width:min(520px,calc(100vw - 48px))!important;max-width:520px!important;max-height:84dvh!important;border-radius:18px!important;overflow:auto!important;opacity:1;animation:ns-top-dialog-in 220ms var(--sd-ease) both!important;}
+html #ns-route-host .ns-route #sd5 .sd5-sheet-overlay .sd5-record-sheet{width:min(430px,calc(100vw - 48px))!important;max-width:430px!important;}
+html #ns-route-host .ns-route :is(#m15,#final6) [data-ns-toplayer="foreground"].sheet{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%!important;transform:none!important;height:auto!important;max-height:84dvh!important;border-radius:18px!important;}
+}
+@media(max-width:899px){
+html #ns-route-host .ns-route #sd5 :is(.overlay:has(.c1x-sheet),.sd5-sheet-overlay){display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;}
+html #ns-route-host .ns-route #sd5 :is(.overlay .c1x-sheet,.sd5-sheet-overlay .sd5-record-sheet){position:relative!important;inset:auto!important;margin:0 auto!important;translate:none;transform:none!important;width:min(520px,100vw)!important;max-width:520px!important;max-height:94dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;opacity:1;animation:ns-top-sheet-in 280ms var(--sd-ease) both!important;}
+}
+@media(max-width:620px){html #ns-route-host .ns-route #sd5 :is(.overlay .c1x-sheet,.sd5-sheet-overlay .sd5-record-sheet){width:100vw!important;}}
+html #ns-route-host .ns-route #sd5 :is(.c1x-sheet,.sd5-record-sheet)[data-sd110-exit]{animation:none!important;transition:none!important;}
+@media(prefers-reduced-motion:reduce){html #ns-route-host .ns-route #sd5 :is(.c1x-sheet,.sd5-record-sheet){animation:none!important;transition:none!important;}}
+
+/* Date headings share one visual language; no rule beside dates. */
+#ns-route-host :is(#sd5 .sd-record-date,#m15 .records .date,#m15 .date,#final6 .sd-record-date){font:600 12px/1.4 var(--sd-font-sans);color:var(--sd-ink-muted);padding:16px 8px 6px;border:0!important;background:transparent!important;}
+#ns-route-host :is(#sd5 .sd-record-date,#m15 .records .date,#m15 .date,#final6 .sd-record-date)::before,#ns-route-host :is(#sd5 .sd-record-date,#m15 .records .date,#m15 .date,#final6 .sd-record-date)::after{content:none!important}#final6 #f6list .recorddate{display:none!important}#final6 #f6list .sd-person-group{border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:8px}#final6 #f6list .sd-person-group summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:9px 8px;color:var(--ink);font-size:12px;font-weight:600}#final6 #f6list .sd-person-group summary strong{font-size:12px;color:var(--sd-digital,#456681);font-variant-numeric:tabular-nums}#final6 .sd-person-view{margin-left:auto;margin-right:8px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:11px;white-space:nowrap}#final6 .sd-name-suggestions{display:grid;gap:2px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px;margin-top:4px}#final6 .sd-name-suggestions[hidden]{display:none!important}#final6 .sd-name-suggestions button{text-align:left;border:0;background:transparent;color:var(--ink);padding:10px;border-radius:5px}#final6 .sd-name-suggestions button:hover{background:var(--soft)}
+/* Tablet Records legacy sheet uses a second horizontal transform. Its
+   top-layer containing box already centres via auto margins. */
+@media(max-width:899px){html.sd-shell-native-toplayer #ns-route-host .ns-route :is(#m15,#final6) [data-ns-toplayer="foreground"].sheet{left:0!important;right:0!important;top:auto!important;bottom:0!important;margin:0 auto!important;transform:none!important;translate:none;animation:ns-top-sheet-in 280ms var(--sd-ease) both!important;}}
+@media(max-width:899px){html.sd-shell-native-toplayer #ns-route-host .ns-route :is(#m15,#final6) [data-ns-toplayer="foreground"].sheet[data-sd110-exit]{animation:none!important;transition:none!important;}}
+@media(prefers-reduced-motion:reduce){html.sd-shell-native-toplayer #ns-route-host .ns-route :is(#m15,#final6) [data-ns-toplayer="foreground"].sheet{animation:none!important;}}
+/* V1.15.6 — common record typography and lending groups. App chrome is not selectable;
+   editing fields remain selectable, and explicit copy actions remain available. */
+#ns-route-host,.ns-shell,.sd-dashboard-header,.sd-dashboard-sidebar{-webkit-user-select:none;user-select:none;}
+#ns-route-host :is(input,textarea,[contenteditable=true],[role=textbox]){-webkit-user-select:text!important;user-select:text!important;}
+html #ns-route-host :is(#sd5 #sd5list .transaction .grow b,#m15 .records .record .name,#final6 #f6list .entry .name,#final6 .sd-person-copy b){font:600 13px/1.4 var(--sd-font-sans)!important;letter-spacing:0!important;}
+html #ns-route-host :is(#sd5 #sd5list .transaction .grow .tiny,#m15 .records .record .meta,#final6 #f6list .entry .sub,#final6 .sd-person-copy small){font:400 11px/1.4 var(--sd-font-sans)!important;color:var(--sd-ink-muted)!important;}
+html #ns-route-host :is(#sd5 #sd5list .transaction>b,#m15 .records .record .money,#final6 #f6list .entry .right,#final6 .sd-person-group summary strong){font:600 13px/1.4 var(--sd-font-sans)!important;font-variant-numeric:tabular-nums!important;}
+html #ns-route-host :is(#sd5,#m15) .sd-semantic-amount[data-tone=income]{color:var(--sd-income)!important;}
+html #ns-route-host :is(#sd5,#m15) .sd-semantic-amount[data-tone=expense]{color:var(--sd-expense)!important;}
+html #ns-route-host :is(#sd5,#m15) .sd-semantic-amount[data-tone=digital]{color:var(--sd-digital)!important;}
+html #ns-route-host :is(#sd5,#m15) .sd-semantic-amount[data-tone=neutral]{color:var(--sd-ink)!important;}
+html #ns-route-host #final6 .entry[data-loan-tone=lent] .right,html #ns-route-host #final6 .sd-person-group summary strong.lent{color:var(--sd-income)!important;}
+html #ns-route-host #final6 .entry[data-loan-tone=borrowed] .right,html #ns-route-host #final6 .sd-person-group summary strong.borrowed{color:var(--sd-digital)!important;}
+#ns-route-host #final6 #f6list .sd-date-group{background:var(--sd-surface-2);border:1px solid var(--sd-border);border-radius:10px;overflow:hidden;}
+#ns-route-host #final6 #f6list .sd-date-group>.entry{margin:0!important;border:0!important;border-radius:0!important;width:100%;padding:12px!important;}
+#ns-route-host #final6 #f6list .sd-date-group>*+*{border-top:1px solid var(--sd-border)!important;}
+#ns-route-host #final6 #f6list .sd-person-group{border:0;border-radius:0;margin:0;padding:0;}
+#ns-route-host #final6 #f6list .sd-person-group summary{min-height:56px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;list-style:none;}
+#ns-route-host #final6 .sd-person-group summary::-webkit-details-marker{display:none;}
+#ns-route-host #final6 .sd-person-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;}
+#ns-route-host #final6 .sd-person-chevron{font-size:18px;line-height:1;display:block;text-align:center;color:var(--sd-ink-muted);}
+#ns-route-host #final6 .sd-person-group[open] .sd-person-chevron{transform:rotate(180deg);}
+#ns-route-host #final6 #f6list .sd-person-group>.entry{padding:10px 12px!important;margin:0!important;border:0!important;border-radius:0!important;}
+#ns-route-host #final6 #f6list .sd-person-group>.sd-record-date{padding:9px 12px 3px!important;}
+#ns-route-host #final6 #f6list .sd-person-group[open]>summary{border-bottom:1px solid var(--sd-border);}
+html #ns-route-host #final6 .amountfield{display:grid!important;justify-items:center;gap:6px;padding:14px 12px!important;outline:0;}
+html #ns-route-host #final6 .amountfield .label{position:static!important;transform:none!important;font:400 12px/1.4 var(--sd-font-sans)!important;margin:0!important;}
+html #ns-route-host #final6 .amountfield input[name=amount]{width:100%!important;min-height:44px!important;padding:0 8px!important;text-align:center!important;font:650 32px/1.2 var(--sd-font-sans)!important;outline:0!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--sd-ink-muted) 30%,transparent)!important;border-radius:0!important;color:var(--sd-income)!important;-webkit-text-fill-color:var(--sd-income)!important;}
+html #ns-route-host #final6 .amountfield.borrow input[name=amount]{color:var(--sd-digital)!important;-webkit-text-fill-color:var(--sd-digital)!important;}
+html #ns-route-host #final6 .amountfield:focus-within input[name=amount]{border-bottom-color:var(--sd-accent)!important;outline:0!important;}
+html #ns-route-host #final6 .amountfield input[name=amount]::placeholder{color:var(--sd-ink-muted);-webkit-text-fill-color:var(--sd-ink-muted);}
+
+html #ns-route-host :is(#sd5 #sd5list .sd-record-date,#m15 .records>.date,#final6 #f6list>.sd-record-date){font:600 12px/1.4 var(--sd-font-sans)!important;padding:14px 0 7px!important;margin:0!important;border:0!important;color:var(--sd-ink-muted)!important;}
+html #ns-route-host :is(#sd5 #sd5list>.transaction,#m15 .records>.record){min-height:56px!important;box-sizing:border-box;}
+html #ns-route-host :is(#sd5 #sd5list>.sd-record-date+.transaction,#m15 .records>.date+.record){border-top-left-radius:9px!important;border-top-right-radius:9px!important;}
+html #ns-route-host :is(#sd5 #sd5list>.transaction:has(+.sd-record-date),#sd5 #sd5list>.transaction:last-child,#m15 .records>.record:has(+.date),#m15 .records>.record:last-child){border-bottom-left-radius:9px!important;border-bottom-right-radius:9px!important;}
+
+/* V2.09: use the existing header Sync control instead of a permanent staging bar. */
+#native-shell > .sd-auth-stage-bar[hidden], #native-shell > .sd-auth-stage-bar [hidden]{display:none!important}
+#native-shell > .sd-auth-stage-bar{position:fixed;z-index:12;top:57px;right:8px;width:min(288px,calc(100vw - 16px));max-height:calc(100dvh - 76px);overflow:auto;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:500 12px/1.4 var(--sd-font-sans,system-ui,sans-serif);box-shadow:0 8px 26px #0002;overscroll-behavior:contain}
+#native-shell > .sd-auth-stage-bar > strong,#native-shell > .sd-auth-stage-bar > span{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+#native-shell > .sd-auth-stage-bar > strong{font-size:13px;font-weight:650}
+#native-shell > .sd-auth-stage-bar > span{color:var(--muted);padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:2px}
+#native-shell > .sd-auth-stage-bar > button{font:inherit;color:var(--accent,var(--green));background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 6px;min-height:36px;cursor:pointer}
+#native-shell > .sd-auth-stage-bar > button:hover{background:var(--soft)}
+#native-shell > .sd-auth-stage-bar > button:disabled{opacity:.55;cursor:default}
+#native-shell .sd-native-profile{min-width:0;max-width:100%;overflow:hidden}
+#native-shell .sd-native-profile b,#native-shell .sd-native-profile span{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#native-shell .sd-dashboard-sidebar .profile .copy{flex:1;min-width:0;overflow:hidden;text-align:left}
+#native-shell .sd-dashboard-sidebar .profile .copy b,#native-shell .sd-dashboard-sidebar .profile .copy .tiny{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#native-shell .sd-dashboard-sidebar .profile :is(.avatar,.ns-profile-chev){flex-shrink:0}
+html.sd-shell-modal-active #native-shell > .sd-auth-stage-bar{pointer-events:none;visibility:hidden}
+.sd-stage-password-dialog{border:1px solid #CCD8D0;border-radius:12px;padding:18px;color:#1D1D1F;background:#F0F3F1;width:min(360px,calc(100vw - 32px));font:500 13px system-ui,sans-serif}.sd-stage-password-dialog::backdrop{background:#0006}.sd-stage-password-dialog form{display:grid;gap:14px}.sd-stage-password-dialog label{display:grid;gap:6px}.sd-stage-password-dialog input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #CCD8D0;border-radius:7px;background:#E9EEEB;color:inherit;font:inherit}.sd-stage-password-dialog form>div{display:flex;justify-content:flex-end;gap:8px}.sd-stage-password-dialog button{font:inherit;padding:8px 12px;border:1px solid #CCD8D0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}.sd-stage-password-dialog button[type=submit]{background:#326B56;color:#fff;border-color:#326B56}html.dark .sd-stage-password-dialog{background:#19191C;color:#F5F5F7;border-color:#303034}html.dark .sd-stage-password-dialog input{background:#101012;border-color:#303034}
+
+
+/* Asynchronous feedback belongs to the control that initiated the request. */
+.sd-stage-password-dialog{box-sizing:border-box;padding:20px}
+.sd-stage-password-dialog h2{margin:0;font-size:17px;font-weight:650}
+.sd-stage-password-dialog small{font-size:12px}
+.sd-stage-password-dialog form > .sd-backup-password-field{display:block;position:relative;margin-top:-7px}
+.sd-stage-password-dialog .sd-backup-password-field input{padding-inline-end:46px}
+.sd-stage-password-dialog .sd-backup-password-visibility{position:absolute;inset-block:1px;inset-inline-end:1px;display:grid;place-items:center;width:42px;padding:0;border:0;border-radius:6px}
+.sd-stage-password-dialog .sd-backup-password-visibility svg{width:18px;height:18px}
+.sd-stage-password-dialog .sd-backup-password-visibility:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#ns-route-host .sd-switch-status{font-size:12px}
+#ns-route-host [data-sd-inline-busy="true"]{cursor:progress;pointer-events:none;opacity:.78}
+#ns-route-host button[data-sd-inline-busy="true"]:not(.switch)::before{content:"";display:inline-block;flex:0 0 14px;width:14px;height:14px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sd-stage-spin .75s linear infinite;margin-inline-end:7px;vertical-align:middle}
+#ns-route-host .switch[data-sd-inline-busy="true"]{outline:2px solid var(--accent,var(--green));outline-offset:3px}
+#ns-route-host .sd-inline-action-status{font:500 12px/1.45 var(--sd-font-sans,system-ui,sans-serif);color:var(--muted);padding:7px 4px;overflow-wrap:anywhere;flex-basis:100%;min-width:0}
+#ns-route-host .sd-inline-action-status[data-tone="success"]{color:var(--green,var(--accent))}
+#ns-route-host .sd-inline-action-status[data-tone="error"]{color:var(--red,#b54242)}
+#native-shell [data-pop="sync"][data-stage-sync="syncing"] svg,#native-shell [data-pop="sync"][data-stage-sync="checking"] svg{animation:sd-stage-spin .85s linear infinite}
+@keyframes sd-stage-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#ns-route-host button[data-sd-inline-busy="true"]::before,#native-shell [data-pop="sync"] svg{animation:none!important}}
+
+/* S4: compact, quiet status. Recovery buttons are shown only when needed. */
+#native-shell > .sd-auth-stage-bar{width:min(242px,calc(100vw - 24px));grid-template-columns:1fr;gap:9px;padding:13px;border-radius:17px;box-shadow:0 8px 28px #10251a18;transform-origin:top right;animation:sd-s4-enter 180ms cubic-bezier(.2,.7,.3,1)}
+#native-shell > .sd-auth-stage-bar > span{font-size:11px;padding:0;border:0;margin:0}
+.sd-s4-summary{display:flex;gap:10px;align-items:center;min-width:0;padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.sd-s4-copy{display:grid;gap:3px;min-width:0}.sd-s4-copy strong{font-size:13px;font-weight:650;color:var(--ink)}.sd-s4-copy>span{font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.sd-s4-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;color:var(--muted);background:var(--soft)}.sd-s4-mark svg{width:19px;height:19px}.sd-s4-mark[data-kind="success"]{color:var(--green,var(--accent));background:color-mix(in srgb,var(--green,var(--accent)) 12%,transparent)}.sd-s4-mark[data-kind="success"] svg{animation:sd-s4-check 200ms ease-out}.sd-s4-mark[data-kind="progress"] svg{animation:sd-stage-spin 1s linear infinite}.sd-s4-mark[data-kind="warning"]{color:var(--red,#a64d46)}
+#native-shell > .sd-auth-stage-bar>button{font-size:12px;border-radius:9px;min-height:35px;padding:7px 10px;transition:background 150ms,transform 100ms}#native-shell > .sd-auth-stage-bar>button:active:not(:disabled){transform:scale(.98)}
+@keyframes sd-s4-enter{from{opacity:0;transform:scale(.97) translateY(-3px)}to{opacity:1;transform:none}}@keyframes sd-s4-check{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#native-shell > .sd-auth-stage-bar,.sd-s4-mark svg{animation:none!important}#native-shell > .sd-auth-stage-bar>button{transition:none;transform:none!important}}
+
+/* I6: service-specific content width; retain the persistent shell and other routes. */
+#ns-route-host .ns-route #sdc1 .main>main:has(>.i6-service){max-width:1120px!important;padding-inline:20px!important;padding-block-start:24px!important}
+#ns-route-host #sdc1 .i6-service{width:100%;min-width:0;padding-bottom:12px}
+#ns-route-host #sdc1 .i6-service .label{margin:24px 0 10px!important;font-size:12px;font-weight:550}
+#ns-route-host #sdc1 .i6-service .group{margin:0!important;padding:0 16px!important;border-radius:12px!important}
+#ns-route-host #sdc1 .i6-service .entry{min-height:54px;padding:13px 0!important;gap:12px!important;line-height:1.45}
+#ns-route-host #sdc1 .i6-service .entry .grow{min-width:0;overflow-wrap:anywhere}
+#ns-route-host #sdc1 .i6-service .entry .value{max-width:60%;font-variant-numeric:tabular-nums}
+#ns-route-host #sdc1 .i6-service .i6-sheet-identity,#ns-route-host #sdc1 .i6-service .i6-account{min-height:72px;padding-block:16px!important}
+#ns-route-host #sdc1 .i6-service .i6-sheet-actions{margin:12px 0 0!important;gap:12px!important}
+#ns-route-host #sdc1 .i6-service .btn{min-height:44px;border-radius:9px!important;padding:11px 14px!important;gap:8px}
+#ns-route-host #sdc1 .i6-service .i6-primary-action{padding:12px 0 16px}
+#ns-route-host #sdc1 .i6-service .i6-primary-action:has(+.entry){border-bottom:1px solid var(--sd-divider)}
+#ns-route-host #sdc1 .i6-service .i6-backup-summary{margin-top:24px!important}
+#ns-route-host #sdc1 .i6-service .i6-backup-identity{gap:12px;padding:18px 0 16px;border-bottom:1px solid var(--sd-divider)}
+#ns-route-host #sdc1 .i6-service .i6-backup-identity .tile,#ns-route-host #sdc1 .i6-service .i6-account .tile{width:38px;height:38px;border-radius:10px}
+#ns-route-host #sdc1 .i6-service .i6-account .i6-account-icon{flex:0 0 38px;border-radius:50%;background:var(--soft)}
+#ns-route-host #sdc1 .i6-account-email{display:block;font-size:14px;overflow-wrap:anywhere}
+#ns-route-host #sdc1 .i6-account-status{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,var(--soft));color:var(--green);font-size:11px;font-weight:650;white-space:nowrap}
+#ns-route-host #sdc1 .i6-account-status::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+#ns-route-host #sdc1 .i6-service .note{padding:10px 0 0!important;line-height:1.6}
+#ns-route-host #sdc1 .i6-service .sd-inline-action-status{padding:8px 0 2px}
+#ns-route-host #sdc1 .i6-service .i6-primary-action .sd-inline-action-status{padding:10px 0 0}
+@media(max-width:620px){#ns-route-host .ns-route #sdc1 .main>main:has(>.i6-service){padding-inline:16px!important;padding-block-start:20px!important}#ns-route-host #sdc1 .i6-service .group{padding-inline:16px!important}#ns-route-host #sdc1 .i6-service .i6-sheet-actions{gap:10px!important}}
+
+/* I6.1: balanced desktop width and a quiet file identity icon. */
+#ns-route-host #sdc1 .i6-service .i6-file-icon{width:38px;height:38px;border-radius:10px;background:var(--sd-selected);color:var(--sd-ink-muted)}
+
+/* I7 — schedule editor. Existing semantic palette; desktop columns stack on mobile. */
+#ns-route-host .ns-route #sdc1 .main>main:has(>.i7-schedule){max-width:1120px!important;padding-inline:20px!important;padding-top:24px!important}
+#ns-route-host #sdc1 .i7-schedule{width:100%;min-width:0}
+#ns-route-host #sdc1 .i7-schedule-grid{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+#ns-route-host #sdc1 .i7-schedule .label{margin:0 0 10px!important;font-size:12px;font-weight:550}
+#ns-route-host #sdc1 .i7-schedule .group{margin:0!important;padding:0 16px!important;border-radius:12px!important}
+#ns-route-host #sdc1 .i7-schedule .group+.label{margin-top:24px!important}
+#ns-route-host #sdc1 .i7-schedule .note+.label{margin-top:24px!important}
+#ns-route-host #sdc1 .i7-schedule .entry{min-height:58px;padding:14px 0!important;gap:12px!important}
+#ns-route-host #sdc1 .i7-schedule .i7-frequency-row{min-height:72px;text-align:left}
+#ns-route-host #sdc1 .i7-schedule .i7-frequency-row.i7-selected h3{color:var(--sd-positive)}
+#ns-route-host #sdc1 .i7-schedule .i7-frequency-row:focus-visible{outline:2px solid var(--sd-positive);outline-offset:3px;border-radius:8px}
+#ns-route-host #sdc1 .i7-schedule .field{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:14px 0!important}
+#ns-route-host #sdc1 .i7-schedule .field label{font-size:12px;color:var(--sd-ink-muted)}
+#ns-route-host #sdc1 .i7-schedule select[hidden]{display:none!important}
+#ns-route-host #sdc1 .i7-schedule :is(.i7-picker-trigger,input[type=time],select){min-height:44px;width:100%;border:1px solid var(--sd-border);background:var(--sd-surface-2);color:var(--sd-ink);border-radius:9px;box-sizing:border-box;padding:10px 12px;font:500 13px/1.4 var(--sd-font-sans,system-ui,sans-serif)}
+#ns-route-host #sdc1 .i7-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer}
+#ns-route-host #sdc1 .i7-picker-value{min-width:0;overflow-wrap:anywhere}
+#ns-route-host #sdc1 .i7-picker-trigger:focus-visible{outline:2px solid var(--sd-positive);outline-offset:2px}
+#ns-route-host #sdc1 .i7-schedule :is(.i7-next,.i7-manual){display:flex;align-items:center;gap:12px;padding:16px 0;min-height:74px}
+#ns-route-host #sdc1 .i7-schedule .note{padding:10px 0 0!important;line-height:1.6}
+#ns-route-host #sdc1 .i7-schedule-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0!important}
+#ns-route-host #sdc1 .i7-schedule-actions .btn{min-height:44px;border-radius:9px!important}
+.i7-picker-dialog{width:min(420px,calc(100vw - 32px));max-height:min(70dvh,570px);margin:auto;padding:18px;box-sizing:border-box;border:1px solid var(--sd-border,#ccd8d0);border-radius:16px;background:var(--sd-surface,#f0f3f1);color:var(--sd-ink,#25312a);font:500 14px/1.5 var(--sd-font-sans,system-ui,sans-serif);box-shadow:0 12px 44px #0002;animation:sd-s4-enter 180ms ease-out}
+.i7-picker-dialog::backdrop{background:#13271d45;backdrop-filter:blur(2px)}
+.i7-picker-dialog h3{margin:0 0 14px;font-size:16px;font-weight:650}
+.i7-picker-dialog input{width:100%;min-height:44px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--sd-border,#ccd8d0);border-radius:9px;background:var(--sd-surface-2,#e5ebe7);color:inherit;font:inherit;box-sizing:border-box}
+.i7-picker-options{max-height:min(42dvh,330px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.i7-picker-option{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;min-height:46px;padding:10px 12px;background:transparent;color:inherit;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.i7-picker-option[aria-pressed=true]{background:var(--sd-selected,#d5e4da);color:var(--sd-positive,#326b56)}.i7-picker-option:hover{background:var(--sd-surface-2,#e5ebe7)}.i7-picker-options p{padding:12px;color:var(--sd-ink-muted,#67756c)}
+.i7-picker-footer{display:flex;justify-content:flex-end;border-top:1px solid var(--sd-border,#ccd8d0);margin-top:12px;padding-top:12px}.i7-picker-footer button{min-height:44px;min-width:90px;background:transparent;border:1px solid var(--sd-border,#ccd8d0);border-radius:9px;color:inherit;font:inherit;cursor:pointer}
+html.dark .i7-picker-dialog{background:var(--sd-surface,#19191c);color:var(--sd-ink,#edf0ee)}
+@media(max-width:820px){#ns-route-host #sdc1 .i7-schedule-grid{grid-template-columns:1fr;gap:24px}}
+@media(max-width:620px){#ns-route-host .ns-route #sdc1 .main>main:has(>.i7-schedule){padding-inline:16px!important;padding-top:20px!important}}
+@media(prefers-reduced-motion:reduce){.i7-picker-dialog{animation:none}}
+
+/* I8 — compact schedule controls with a single vertical reading order. */
+#ns-route-host #sdc1 .i8-schedule .i8-frequency{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--sd-border);border-radius:13px;background:var(--sd-surface-2)}
+#ns-route-host #sdc1 .i8-schedule .i8-frequency-option{min-height:44px;min-width:0;padding:8px 5px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--sd-ink-muted);font:550 13px/1.3 var(--sd-font-sans,system-ui,sans-serif);cursor:pointer;transition:background 180ms,color 180ms,transform 100ms}
+#ns-route-host #sdc1 .i8-schedule .i8-frequency-option.i8-active{background:var(--sd-surface);border-color:var(--sd-border);color:var(--sd-positive);box-shadow:0 1px 4px #0000000b;font-weight:650}
+#ns-route-host #sdc1 .i8-schedule .i8-frequency-option:active{transform:scale(.98)}
+#ns-route-host #sdc1 .i8-schedule .i8-frequency-option:focus-visible{outline:2px solid var(--sd-positive);outline-offset:2px}
+#ns-route-host #sdc1 .i8-schedule .i8-flow{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+#ns-route-host #sdc1 .i8-schedule .i7-preferences .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:16px;padding:12px 0!important;min-height:68px}
+#ns-route-host #sdc1 .i8-schedule .i7-preferences .field label{font-size:13px;color:var(--sd-ink)}
+#ns-route-host #sdc1 .i8-schedule .i8-retention{min-height:72px}
+#ns-route-host #sdc1 .i8-schedule .i8-summary .group{border:1px solid var(--sd-border);background:var(--sd-surface)!important}
+#ns-route-host #sdc1 .i8-schedule .i7-next{min-height:72px}
+#ns-route-host #sdc1 .i8-schedule .i7-schedule-actions{grid-template-columns:minmax(100px,160px) minmax(150px,240px);justify-content:end}
+@media(max-width:620px){#ns-route-host #sdc1 .i8-schedule .i8-frequency-option{font-size:12px;min-height:44px}#ns-route-host #sdc1 .i8-schedule .i7-preferences .field{grid-template-columns:1fr;gap:8px}#ns-route-host #sdc1 .i8-schedule .i7-schedule-actions{grid-template-columns:1fr 1fr;justify-content:stretch}}
+@media(prefers-reduced-motion:reduce){#ns-route-host #sdc1 .i8-schedule .i8-frequency-option{transition:none;transform:none}}
+
+/* A4.3 — SpendDesk Signature: native-style controls in the Executive Sage palette. */
+#ns-route-host #sdc1 .a43-schedule{max-width:100%;display:grid;gap:22px}
+#ns-route-host #sdc1 .a43-schedule .a43-main,#ns-route-host #sdc1 .a43-schedule .a43-summary{padding:0 20px!important;border-radius:14px!important;border:1px solid var(--sd-border);overflow:hidden}
+#ns-route-host #sdc1 .a43-schedule .a43-auto{min-height:80px;gap:12px!important;padding:17px 0!important;text-align:left}
+#ns-route-host #sdc1 .a43-auto .tile{width:40px;height:40px;border-radius:11px}
+#ns-route-host #sdc1 .a43-auto .switch{pointer-events:none;width:44px;height:26px}
+#ns-route-host #sdc1 .a43-auto .switch:after{width:20px;height:20px;top:3px;left:3px}
+#ns-route-host #sdc1 .a43-auto .switch.on:after{transform:translateX(18px)}
+#ns-route-host #sdc1 .a43-label{font-size:12px;font-weight:550;color:var(--sd-ink-muted);line-height:1.5}
+#ns-route-host #sdc1 .a43-repeat{padding:16px 0;display:grid;gap:10px}
+#ns-route-host #sdc1 .a43-segments{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--sd-border);border-radius:11px;background:var(--sd-surface-2)}
+#ns-route-host #sdc1 .a43-segments button{position:relative;min-height:42px;min-width:0;border:1px solid transparent;border-radius:8px;background:none;color:var(--sd-ink-muted);font:550 13px/1.25 var(--sd-font-sans,system-ui,sans-serif);transition:background 180ms ease,color 180ms ease,box-shadow 180ms ease;cursor:pointer}
+#ns-route-host #sdc1 .a43-segments button[aria-pressed=true]{background:var(--sd-surface-elevated);border-color:var(--sd-border);color:var(--sd-ink);font-weight:650;box-shadow:0 1px 3px #00000012}
+#ns-route-host #sdc1 .a43-segments button:focus-visible,#ns-route-host #sdc1 .a43-auto:focus-visible{outline:2px solid var(--sd-positive);outline-offset:2px}
+#ns-route-host #sdc1 .a43-day .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,220px);align-items:center;gap:14px;padding:12px 0 16px!important;border-top:1px solid var(--sd-divider);border-bottom:1px solid var(--sd-divider)}
+#ns-route-host #sdc1 .a43-day .field label{font-size:13px;color:var(--sd-ink)}
+#ns-route-host #sdc1 .a43-day .i7-picker-trigger{min-height:42px;border-radius:8px;padding:9px 12px}
+#ns-route-host #sdc1 .a43-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:6px 0 16px}
+#ns-route-host #sdc1 .a43-fields .field{border:0;padding:12px 0 0!important;min-width:0}
+#ns-route-host #sdc1 .a43-fields .a43-network-static{display:flex;gap:8px;align-items:center;min-height:44px;padding:10px 12px;border:1px solid var(--sd-border);border-radius:9px;background:var(--sd-surface-2);color:var(--sd-ink-muted);box-sizing:border-box;font-size:13px}
+#ns-route-host #sdc1 .a43-main>.note{padding:0 0 16px!important}
+#ns-route-host #sdc1 .a43-next-row{display:flex;align-items:center;gap:12px;min-height:86px;padding:16px 0;border-bottom:1px solid var(--sd-divider)}
+#ns-route-host #sdc1 .a43-next-row h2{font-size:17px;line-height:1.45;letter-spacing:-.02em;margin-top:4px}
+#ns-route-host #sdc1 .a43-next-time{font-size:17px;color:var(--sd-positive);font-variant-numeric:tabular-nums;white-space:nowrap}
+#ns-route-host #sdc1 .a43-protection{min-height:48px;justify-content:space-between;gap:12px;font-size:12px;color:var(--sd-ink-muted)}
+#ns-route-host #sdc1 .a43-protection span:first-child{display:flex;align-items:center;gap:6px}
+#ns-route-host #sdc1 .a43-schedule>.note{margin-top:-15px;padding:0 2px!important}
+#ns-route-host #sdc1 .a43-actions{grid-template-columns:1fr 1fr;gap:12px;margin:0!important}
+#ns-route-host #sdc1 .a43-actions .btn{min-height:46px;border-radius:10px!important}
+.a43-menu{position:fixed;inset:auto;max-height:calc(100dvh - 24px);margin:0;padding:7px;box-sizing:border-box;border-radius:12px;box-shadow:0 8px 28px #0003}
+.a43-menu::backdrop{background:transparent;backdrop-filter:none}
+.a43-menu h3{font-size:12px;color:var(--sd-ink-muted);font-weight:550;margin:4px 9px 6px}
+.a43-menu .i7-picker-options{max-height:min(42dvh,235px)}
+.a43-menu .i7-picker-option{min-height:40px;padding:8px 10px;font-size:13px}
+.a43-menu .i7-picker-footer{margin-top:4px;padding-top:4px}
+.a43-menu .i7-picker-footer button{width:100%;min-height:36px;border:0;text-align:center;font-size:12px}
+@media(max-width:620px){#ns-route-host #sdc1 .a43-schedule .a43-main,#ns-route-host #sdc1 .a43-schedule .a43-summary{padding-inline:16px!important}#ns-route-host #sdc1 .a43-fields{gap:10px}#ns-route-host #sdc1 .a43-day .field{grid-template-columns:minmax(0,1fr) minmax(110px,1fr)}#ns-route-host #sdc1 .a43-next-row h2,#ns-route-host #sdc1 .a43-next-time{font-size:15px}#ns-route-host #sdc1 .a43-segments button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#ns-route-host #sdc1 .a43-segments button{transition:none}}
+
+/* A4.4: the entire toggle row is a pressed button, not a 44px switch. */
+#ns-route-host #sdc1 .a43-schedule button.a43-auto{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;height:auto!important;min-height:80px!important;gap:12px!important;padding:17px 0!important;border-radius:0!important;background:transparent!important;overflow:visible;text-align:left}
+#ns-route-host #sdc1 .a43-auto>.grow{flex:1;min-width:0}
+#ns-route-host #sdc1 .a43-auto>.a43-switch{position:relative;display:block;flex:0 0 44px;width:44px;height:26px;border-radius:999px;background:var(--sd-switch-off);transition:background-color 180ms ease;pointer-events:none}
+#ns-route-host #sdc1 .a43-auto>.a43-switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform 180ms ease}
+#ns-route-host #sdc1 .a43-auto>.a43-switch.on{background:var(--sd-switch-on)}
+#ns-route-host #sdc1 .a43-auto>.a43-switch.on::after{transform:translateX(18px)}
+/* Signature hover: only interactive targets, never static financial values.
+   Inset highlight avoids reflow; preserve selected, loading, and danger states. */
+@media(hover:hover) and (pointer:fine){
+ #native-shell :is(button,a[href],[role="button"],[role="tab"],summary,.sd-dashboard-sidebar .nav,.sd-dashboard-sidebar .profile):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([data-sd-inline-busy="true"]){transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,color 160ms ease,filter 160ms ease}
+ #native-shell :is(button,a[href],[role="button"],[role="tab"],summary):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([data-sd-inline-busy="true"]):hover{filter:brightness(.98)}
+ #native-shell :is(button.primary,button.is-primary,button.red,button.is-danger,button[data-act="saveSchedule"],button[data-act="sync"],button[data-act="backup"]):not(:disabled):not([aria-busy="true"]):not([data-sd-inline-busy="true"]):hover{filter:brightness(1.06);box-shadow:none}
+ #native-shell :is(button.switch,[role="switch"]):not(:disabled):hover{filter:brightness(1.06);box-shadow:none}
+ #native-shell .sd-dashboard-sidebar .nav:not(.active):hover,#native-shell .sd-dashboard-sidebar .profile:hover{background-color:var(--sd-hover)}
+ #native-shell :is(input,select,textarea):not(:disabled):not([readonly]):hover{border-color:color-mix(in srgb,var(--sd-border) 55%,var(--sd-accent) 45%)}
+ .i7-picker-option:not(:disabled):hover{background:var(--sd-hover,var(--sd-surface-2))}
+}
+#native-shell :is(button,a[href],[role="button"],[role="tab"],summary):focus-visible{outline:2px solid var(--sd-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#native-shell :is(button,a[href],[role="button"],[role="tab"],summary,input,select,textarea),#ns-route-host #sdc1 .a43-auto>.a43-switch,#ns-route-host #sdc1 .a43-auto>.a43-switch::after{transition:none!important}}
+
+/* A4.11 — approved minimal Sage schedule. Main integration pages stay wide. */
+#ns-route-host .ns-route #sdc1 .main>main:has(>.a411-schedule){max-width:680px!important;padding-inline:20px!important;padding-top:24px!important}
+#ns-route-host #sdc1 .a411-schedule{display:grid;gap:14px;width:100%;min-width:0}
+#ns-route-host #sdc1 .a411-schedule .a411-group{padding:0 16px!important;border:1px solid var(--sd-border);border-radius:12px!important;overflow:hidden;margin:0!important}
+#ns-route-host #sdc1 .a411-schedule button.a43-auto{min-height:52px!important;padding:10px 0!important;font-weight:550;font-size:13px;border:0!important}
+#ns-route-host #sdc1 .a411-schedule .a43-switch{width:42px;flex-basis:42px;height:25px}
+#ns-route-host #sdc1 .a411-schedule .a43-switch::after{width:19px;height:19px}
+#ns-route-host #sdc1 .a411-schedule .a43-switch.on::after{transform:translateX(17px)}
+#ns-route-host #sdc1 .a411-schedule .field{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:52px;padding:8px 0!important;gap:10px;border-bottom:1px solid var(--sd-divider)}
+#ns-route-host #sdc1 .a411-schedule .field:last-child{border:0}
+#ns-route-host #sdc1 .a411-schedule .field label{font-size:13px;color:var(--sd-ink);flex:1;min-width:0}
+#ns-route-host #sdc1 .a411-schedule [hidden]{display:none!important}
+#ns-route-host #sdc1 .a411-schedule .a411-trigger{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:6px 8px;min-height:36px;max-width:65%;border:0;border-radius:7px;background:transparent;color:var(--sd-ink-muted);font:500 13px/1.3 var(--sd-font-sans,system-ui,sans-serif);cursor:pointer;text-align:right}
+#ns-route-host #sdc1 .a411-schedule .a411-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ns-route-host #sdc1 .a411-schedule .a411-trigger svg{display:block}
+#ns-route-host #sdc1 .a411-schedule .a411-time-trigger{background:var(--sd-selected);color:var(--sd-positive);font-weight:650;padding:6px 12px;font-variant-numeric:tabular-nums}
+#ns-route-host #sdc1 .a411-schedule>.note{margin:0!important;padding:0 3px!important;font-size:12px;line-height:1.45}
+#ns-route-host #sdc1 .a411-schedule .a411-actions{display:flex!important;justify-content:flex-end;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--sd-divider);margin:2px 0 0!important}
+#ns-route-host #sdc1 .a411-schedule .a411-actions .btn{width:auto!important;min-width:82px;min-height:40px;padding:8px 15px!important;border-radius:8px!important;flex:0 0 auto}
+#ns-route-host #sdc1 .a411-schedule .a411-actions [data-act="saveSchedule"]{min-width:130px}
+.a411-popup{position:fixed;inset:auto;box-sizing:border-box;margin:0;padding:4px;max-height:calc(100dvh - 24px);border:1px solid var(--sd-border,#ccd8d0);border-radius:9px;background:var(--sd-surface,#f0f3f1);color:var(--sd-ink,#25312a);box-shadow:var(--sd-shadow-menu,0 8px 24px #0002);font:500 13px/1.3 var(--sd-font-sans,system-ui,sans-serif);overflow:hidden;animation:sd-s4-enter 150ms ease-out}
+.a411-popup::backdrop{background:transparent}
+.a411-options{max-height:min(235px,calc(100dvh - 38px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.a411-popup button{font:inherit;cursor:pointer;color:inherit}
+.a411-option{display:flex;width:100%;min-height:30px;align-items:center;gap:6px;padding:6px 7px;border:0;background:transparent;border-radius:5px;text-align:left}
+.a411-mark{display:grid;place-items:center;width:14px;flex:0 0 14px;color:var(--sd-positive)}
+.a411-option[aria-pressed=true]{background:var(--sd-selected)}
+.a411-option:disabled{opacity:.45;cursor:not-allowed}
+.a411-time-popup{padding:7px}
+.a411-time-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.a411-time-column{max-height:min(144px,35dvh);overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.a411-time-option{display:block;width:100%;min-height:32px;padding:6px;border:0;background:transparent;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums;color:var(--sd-ink-muted)!important}
+.a411-time-option[aria-pressed=true]{background:var(--sd-selected);color:var(--sd-positive)!important;font-weight:650}
+.a411-time-done{display:block;width:100%;min-height:32px;margin-top:6px;padding:6px;border:0;border-top:1px solid var(--sd-border);background:transparent;color:var(--sd-positive)!important;font-weight:650!important}
+.a411-popup button:focus-visible{outline:2px solid var(--sd-accent);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.a411-popup button:not(:disabled):hover{background:var(--sd-hover,var(--sd-surface-2));transition:background-color 150ms ease}.a411-popup button[aria-pressed=true]:hover{background:var(--sd-selected)}}
+@media(max-width:620px){#ns-route-host .ns-route #sdc1 .main>main:has(>.a411-schedule){padding-inline:16px!important;padding-top:20px!important}}
+@media(prefers-reduced-motion:reduce){.a411-popup{animation:none}}
+
+/* L3: compact two-line mode indicator; actions exist only for a dirty draft. */
+#ns-route-host #sdc1 .a411-schedule .l3-mode-title,#ns-route-host #sdc1 .a411-schedule .l3-mode-note{display:block;line-height:1.4}
+#ns-route-host #sdc1 .a411-schedule .l3-mode-note{font-size:11px;font-weight:400;color:var(--sd-ink-muted);margin-top:2px}
+/* H5.1 — shell and page host are siblings. Scope each independently.
+   Each grouped action keeps its original hit area and divider. */
+:root{--sd-h5-hover:rgba(50,107,86,.10)}
+html.dark,html.sd-theme-prepaint-dark,.app.dark,.native-shell-root.dark{--sd-h5-hover:rgba(139,196,166,.13)}
+@media(hover:hover) and (pointer:fine){
+ #ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry){position:relative;isolation:isolate}
+ #ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry)::before{content:"";position:absolute;inset:var(--sd-h5-block,3px) var(--sd-h5-inline,4px);z-index:-1;border-radius:var(--sd-h5-radius,8px);background:var(--sd-h5-hover);opacity:0;pointer-events:none;transition:opacity 160ms ease}
+ #ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([data-sd-inline-busy="true"]):not(.active):not(.selected):not([aria-selected="true"]):hover::before{opacity:1}
+ html #ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([data-sd-inline-busy="true"]):not(.active):not(.selected):not([aria-selected="true"]):hover{background-color:transparent!important;box-shadow:none!important;filter:none!important}
+ #ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry):is(.danger,.red,[data-act^="disconnect:"]):hover::before{background:color-mix(in srgb,var(--sd-negative,#a04b45) 9%,transparent)}
+ #native-shell :is(.sd-dashboard-sidebar .nav:not(.active),.sd-dashboard-sidebar .profile):hover{background-color:var(--sd-h5-hover);border-radius:8px}
+ :is(#native-shell,#ns-route-host) :is(button.tool,button.a411-trigger:not(.a411-time-trigger),button[data-pop],.sd-native-header-pop button):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not(.primary):not(.is-danger):not(.switch):hover{background-color:var(--sd-h5-hover);border-radius:8px;filter:none}
+ .a411-popup button:not(:disabled):not([aria-pressed="true"]):hover{background-color:color-mix(in srgb,var(--sd-accent,#326b56) 10%,transparent);border-radius:5px}
+}
+@media(prefers-reduced-motion:reduce){#ns-route-host :is(#sdc1 .group>button.entry,#sc1 .group>button.entry,#sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]),#sd5 #sd5list>.transaction,#m15 .records>.record,#final6 #f6list .entry)::before{transition:none!important}}
+
+/* H5.3: the single pseudo-element rule consumes local geometry tokens.
+   No competing inset declaration: :is() inherits its highest specificity.
+   The source cards use 14px padding; service/schedule cards use 16px. */
+#ns-route-host :is(#sdc1,#sc1) .group{--sd-h5-group-gutter:14px}
+#ns-route-host #sdc1 :is(.i6-service,.i7-schedule) .group{--sd-h5-group-gutter:16px}
+#ns-route-host :is(#sdc1,#sc1) .group>button.entry,
+#ns-route-host #sc1 .group>.row:is(button,[data-a],[data-act],[data-action],[role="button"]){
+  --sd-h5-inline:calc(0px - var(--sd-h5-group-gutter));
+  --sd-h5-block:0px;
+  --sd-h5-radius:9px;
+}
+
+/* Spreadsheet action feedback stays within its existing grid cell. */
+#ns-integrations button[data-act="createSheet"][data-sd-inline-label]{font-size:0;position:relative;white-space:nowrap}
+#ns-integrations button[data-act="createSheet"][data-sd-inline-label]>svg{display:none}
+#ns-integrations button[data-act="createSheet"][data-sd-inline-label]::before{margin-inline-end:0}
+#ns-integrations button[data-act="createSheet"][data-sd-inline-label]::after{content:attr(data-sd-inline-label);font-size:13px;line-height:1.4;white-space:nowrap}
+
+/* Centered name dialog must not inherit the overlay's shrink-to-fit grid track. */
+#ns-route-host #sdc1 .layer .dialog:has(#c1name){box-sizing:border-box!important;width:min(340px,calc(100vw - 36px))!important;max-width:calc(100vw - 36px)!important;min-width:0!important}
+#ns-route-host #sdc1 .layer .dialog:has(#c1name) input{box-sizing:border-box;width:100%;min-width:0}
+
+/* Shared route motion: preserve the fixed navigation and respect reduced motion. */
+@keyframes sd-route-enter{from{opacity:.8}to{opacity:1}}
+html #ns-route-host .ns-route.is-active.sd-route-entering :is(#sd5 .content,#m15 .workspace,#a8 .workspace,#final6 .content,#sdc1 .main>main,#sc1 .main>main){animation:sd-route-enter 130ms ease-out both!important}
+@media(prefers-reduced-motion:reduce){html #ns-route-host .ns-route.is-active :is(#sd5 .content,#m15 .workspace,#a8 .workspace,#final6 .content,#sdc1 .main>main,#sc1 .main>main){animation:none!important}}
+
+/* Fast transaction sheet motion; keep one static, lighter backdrop. */
+@keyframes sd-fast-transaction-in{from{opacity:0;translate:0 14px;scale:.965}to{opacity:1;translate:0 0;scale:1}}
+html #ns-route-host .ns-route #sd5 :is(.overlay .c1x-sheet,.sd5-sheet-overlay .sd5-record-sheet):not([data-sd110-exit]){animation:sd-fast-transaction-in 230ms cubic-bezier(.22,1,.36,1) both!important}
+html.sd-shell-native-toplayer [data-ns-toplayer="backdrop"]::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-background]{filter:blur(3px)!important}
+@media(prefers-reduced-motion:reduce){html #ns-route-host .ns-route #sd5 :is(.overlay .c1x-sheet,.sd5-sheet-overlay .sd5-record-sheet){animation:none!important}}
+
+/* Approved minimal single-row carry-forward action above Notes. */
+html #ns-route-host .ns-route #sd5 .sd5-carry-highlight{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:10px 0;background:var(--sd-accent-soft,#D4E1D8);color:var(--sd-accent,#285C49);border-radius:8px;min-width:0;box-sizing:border-box}
+html #ns-route-host .ns-route #sd5 .sd5-carry-highlight[hidden]{display:none!important}
+#sd5 .sd5-carry-icon{display:grid;place-items:center;flex:0 0 17px}#sd5 .sd5-carry-highlight strong{font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}#sd5 .sd5-carry-label{flex:1;min-width:0;font-size:11px;line-height:1.25;color:inherit}#sd5 .sd5-carry-highlight button{flex:none;white-space:nowrap;background:var(--sd-accent,#326B56);color:var(--sd-accent-ink,#fff);border:0;border-radius:6px;font:600 12px/1.2 inherit;padding:8px 12px;cursor:pointer}#sd5 .sd5-carry-highlight button:disabled{opacity:.55}
+
+/* Lightweight modal backdrop: retain the approved dim tint without repeatedly
+   rasterizing the full financial ledger during a sheet transition. */
+html.sd-shell-modal-active:not(.sd-shell-native-toplayer) #native-shell :is(.sd-dashboard-header,.sd-dashboard-sidebar,.sd-dashboard-bottom,.ns-bottom-fade,.sd-native-header-pop),
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-background]{filter:none!important}
+html:not(.sd-shell-native-toplayer) #ns-route-host .ns-route.is-active [data-ns-modal-backdrop],
+html.sd-shell-native-toplayer #ns-route-host [data-ns-toplayer="backdrop"]::backdrop,
+html body dialog.sd-p2-confirm::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sd-shell-native-toplayer [data-ns-toplayer="backdrop"]::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Motion polish: compositor-only motion, no blocking click or provider wait. */
+@keyframes sd-action-modal-enter{from{opacity:0;scale:.98;translate:0 5px}to{opacity:1;scale:1;translate:0 0}}
+html #ns-route-host .ns-route.is-active :is(.sd-native-confirm-card,.sd5-record-sheet,.c1x-sheet,.overlay>.dialog,.sd5-delete-dialog):not([data-sd110-exit]){
+  animation:sd-action-modal-enter 180ms cubic-bezier(.22,1,.36,1) both!important
+}
+@media(min-width:900px){
+ html #ns-route-host .ns-route.is-active :is(#m15 .app.open > .sheet,#final6 #f6layer .sheet):not([data-sd110-exit]){animation:sd-action-modal-enter 180ms cubic-bezier(.22,1,.36,1) both!important}
+}
+:is(#native-shell,#ns-route-host) :is(button,[role="button"],summary):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not(.switch){
+ transition:scale 135ms cubic-bezier(.22,1,.36,1),background-color 140ms ease,color 140ms ease,border-color 140ms ease!important
+}
+:is(#native-shell,#ns-route-host) :is(button,[role="button"],summary):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not(.switch):active{scale:.985}
+#ns-integrations .sd-sheet-choice .sd-inline-action-status{margin:3px 0 0!important;padding:0!important;border:0!important;background:transparent!important;font-size:11px;line-height:1.3}
+#ns-integrations .sd-sheet-choice[data-sd-inline-busy="true"]{opacity:1!important}
+#ns-integrations .sd-sheet-choice[data-sd-inline-busy="true"]>span:last-child{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ html #ns-route-host .ns-route.is-active :is(.sd-native-confirm-card,.sd5-record-sheet,.c1x-sheet,.overlay>.dialog,.sd5-delete-dialog,#m15 .sheet,#final6 .sheet){animation:none!important}
+ :is(#native-shell,#ns-route-host) :is(button,[role="button"],summary){transition:none!important;scale:1!important}
+}
+
+/* Transaction entry/exit owns independent compositor properties, not the
+   fixed transform used to position the approved sheet. */
+@keyframes sd-cash-sheet-in{from{opacity:0;translate:0 36px;scale:1}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:899px){
+ html #ns-route-host .ns-route #sd5 .overlay .c1x-sheet:not([data-sd110-exit]){animation:sd-cash-sheet-in 260ms cubic-bezier(.22,1,.36,1) both!important}
+}
+html.sd-shell-native-toplayer #ns-route-host .ns-route #sd5 .overlay:has(.c1x-sheet):not([data-sd110-backdrop-exit])::backdrop{animation:sd-cash-veil-in 200ms ease-out both}
+@keyframes sd-cash-veil-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html #ns-route-host .ns-route #sd5 .overlay .c1x-sheet{animation:none!important}
+ html.sd-shell-native-toplayer #ns-route-host .ns-route #sd5 .overlay:has(.c1x-sheet)::backdrop{animation:none!important}
+}
+
+
+/* V1.16 mobile form scale and keyboard stability. */
+@media(max-width:620px){
+  /* iOS zooms focused controls below 16px. Keep the browser at 1× without
+     disabling the user's normal pinch-to-zoom accessibility. */
+  #ns-route-host .ns-route :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){
+    font-size:16px!important;
+  }
+
+  /* Transaction amount remains the visual priority after the global 16px
+     mobile-input floor, and the sheet always fits the visible viewport. */
+  #ns-route-host #sd5 .c1x-amount input{
+    min-height:54px!important;
+    font-size:42px!important;
+    line-height:1.15!important;
+    letter-spacing:-1.4px!important;
+  }
+  #ns-route-host #sd5 .overlay:has(.c1x-sheet){
+    align-items:flex-end!important;
+    padding:0!important;
+  }
+  #ns-route-host #sd5 .c1x-sheet{
+    width:100vw!important;
+    max-height:min(94dvh,calc(var(--sd112-visible-height,100dvh) - 8px))!important;
+    overflow:hidden!important;
+  }
+  #ns-route-host #sd5 .c1x-body{
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* Lend / Borrow uses the same full-width, viewport-safe sheet contract as
+     Record transaction. Compact spacing keeps every field reachable while
+     the form itself remains the only scroll container. */
+  #ns-route-host #final6 .mobile .sheet:has(#f6form){
+    width:100vw!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:min(94dvh,calc(var(--sd112-visible-height,100dvh) - 8px))!important;
+    padding:12px 14px max(14px,env(safe-area-inset-bottom))!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #ns-route-host #final6 .mobile .sheet:has(#f6form) .handle{margin:4px auto 5px!important}
+  #ns-route-host #final6 .mobile .sheet:has(#f6form) .sheethead{min-height:36px!important;margin-bottom:4px!important}
+  #ns-route-host #final6 .mobile #f6form{gap:9px!important}
+  #ns-route-host #final6 .mobile #f6form>.amountfield{margin:5px 0 0!important;padding:10px 12px!important}
+  #ns-route-host #final6 .mobile #f6form>.amountfield input{
+    min-height:43px!important;
+    padding:0!important;
+    font-size:34px!important;
+    line-height:1.15!important;
+    font-variant-numeric:tabular-nums;
+  }
+  #ns-route-host #final6 .mobile #f6form>.field>label{margin-bottom:4px!important}
+  #ns-route-host #final6 .mobile #f6form>.field>input,
+  #ns-route-host #final6 .mobile #f6form>.field>textarea{
+    min-height:44px!important;
+    padding:9px 11px!important;
+  }
+  #ns-route-host #final6 .mobile #f6form>.field>textarea{min-height:54px!important;line-height:1.3!important}
+  #ns-route-host #final6 .mobile #f6form>.actions{margin-top:1px!important;gap:10px!important}
+  #ns-route-host #final6 .mobile #f6form>.actions>.btn{min-height:44px!important}
+}

@@ -1,0 +1,734 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sd-bg: #f0f2f5;
+    --sd-surface: #ffffff;
+    --sd-text: #1d2939;
+    --sd-muted: #596574;
+    --sd-border: #dde2e8;
+    --sd-accent: #356c58;
+    --sd-accent-soft: #edf3ef;
+    --sd-success: #356c58;
+    --sd-error: #b33e3e;
+    --sd-warning: #80591d;
+    --sd-info: #466d8e;
+    --color-spenddesk: var(--sd-accent);
+    --color-spenddesk-hover: #0d5940;
+    --color-spenddesk-dark: #093f2d;
+    --color-spenddesk-light: #188663;
+    --color-spenddesk-bg: #eaf5f0;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --sd-bg: #101315;
+    --sd-surface: #1b2023;
+    --sd-text: #f0f5f2;
+    --sd-muted: #a0aca6;
+    --sd-border: #363e3a;
+    --sd-accent: #98d5b4;
+    --sd-accent-soft: #263a30;
+    --sd-success: #98d5b4;
+    --sd-error: #ff9c9c;
+    --sd-warning: #edc98c;
+    --sd-info: #a8cce6;
+  }
+
+  html, body {
+    background: var(--sd-bg);
+    color: var(--sd-text);
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Task 9B shared primitives. Page migrations deliberately remain out of scope. */
+@layer components {
+  .ds-surface { background: var(--sd-surface); border: 1px solid var(--sd-border); border-radius: 12px; box-shadow: 0 8px 20px rgba(25, 35, 31, .06); color: var(--sd-text); }
+  .ds-button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; font: 600 13px/1.2 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+  .ds-button:focus-visible, .ds-icon-button:focus-visible, .ds-segmented button:focus-visible, .ds-field input:focus-visible { outline: 3px solid color-mix(in srgb, var(--sd-accent) 36%, transparent); outline-offset: 2px; }
+  .ds-button:active { transform: translateY(1px); }
+  .ds-button:disabled { cursor: not-allowed; opacity: .55; }
+  .ds-button--primary { background: var(--sd-accent); color: #fff; }
+  .ds-button--secondary { background: var(--sd-surface); border-color: var(--sd-border); color: var(--sd-text); }
+  .ds-button--destructive { background: transparent; border-color: color-mix(in srgb, var(--sd-error) 44%, var(--sd-border)); color: var(--sd-error); }
+  .ds-icon-button { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--sd-border); border-radius: 8px; background: var(--sd-surface); color: var(--sd-text); }
+  .ds-field { display: grid; gap: 6px; color: var(--sd-muted); font-size: 12px; font-weight: 600; }
+  .ds-field input { width: 100%; min-height: 40px; border: 1px solid var(--sd-border); border-radius: 8px; background: var(--sd-surface); color: var(--sd-text); padding: 0 10px; font: 500 14px/1.2 Inter, sans-serif; }
+  .ds-field textarea, .ds-field select { width: 100%; min-height: 40px; border: 1px solid var(--sd-border); border-radius: 8px; background: var(--sd-surface); color: var(--sd-text); padding: 9px 10px; font: 500 14px/1.2 Inter, sans-serif; }
+  .ds-field textarea { min-height: 76px; resize: vertical; }
+  .ds-field input::placeholder { color: var(--sd-muted); opacity: .85; }
+  .ds-field small { color: var(--sd-error); font-size: 12px; font-weight: 500; }
+  .ds-amount { font-family: Manrope, Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 750; color: var(--sd-text); }
+  .ds-amount--income { color: var(--sd-success); }
+  .ds-amount--expense { color: var(--sd-error); }
+  .ds-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; color: var(--sd-text); }
+  .ds-status i { width: 7px; height: 7px; border-radius: 999px; background: var(--sd-success); }
+  .ds-status--warning i { background: var(--sd-warning); }.ds-status--error i { background: var(--sd-error); }.ds-status--info i { background: var(--sd-info); }
+  .ds-segmented { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--sd-accent-soft); border: 1px solid var(--sd-border); }
+  .ds-segmented button { min-height: 31px; padding: 0 10px; border-radius: 6px; color: var(--sd-muted); font-size: 12px; font-weight: 650; }
+  .ds-segmented button[aria-pressed="true"] { background: var(--sd-surface); color: var(--sd-accent); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .ds-divider { border: 0; border-top: 1px solid var(--sd-border); margin: 16px 0; }.ds-empty-state { padding: 20px; border: 1px dashed var(--sd-border); border-radius: 12px; text-align: center; color: var(--sd-text); }.ds-empty-state p { margin: 6px 0 0; color: var(--sd-muted); font-size: 13px; }
+  .ds-toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--sd-text); font-size: 13px; font-weight: 650; cursor: pointer; }.ds-toggle input { position: absolute; opacity: 0; }.ds-toggle i { width: 36px; height: 21px; border-radius: 99px; background: var(--sd-border); padding: 2px; transition: background-color 160ms ease; }.ds-toggle i::after { content: ''; display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--sd-surface); transition: transform 160ms ease; }.ds-toggle input:checked + i { background: var(--sd-accent); }.ds-toggle input:checked + i::after { transform: translateX(15px); }.ds-toggle input:focus-visible + i { outline: 3px solid color-mix(in srgb, var(--sd-accent) 36%, transparent); outline-offset: 2px; }
+  .ds-spinner { width: 15px; height: 15px; animation: ds-spin 900ms linear infinite; }
+  .ds-preview-sheet { margin: 18px -18px -18px; padding: 18px; border-top: 1px solid var(--sd-border); background: var(--sd-surface); animation: ds-sheet-enter 400ms cubic-bezier(.22,1,.36,1) both; }
+  .ds-preview-sheet p { color: var(--sd-muted); font-size: 13px; }.ds-preview-handle { width: 34px; height: 4px; margin: 0 auto 16px; border-radius: 999px; background: var(--sd-border); }
+  .ds-preview-notice { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 100; display: flex; align-items: center; gap: 9px; max-width: min(360px, calc(100vw - 32px)); padding: 12px 13px; border: 1px solid var(--sd-border); border-radius: 10px; background: var(--sd-surface); color: var(--sd-text); box-shadow: 0 14px 32px rgba(0,0,0,.18); font-size: 13px; font-weight: 650; animation: ds-dialog-enter 280ms cubic-bezier(.22,1,.36,1) both; }
+  .ds-preview-notice button { margin-left: auto; color: var(--sd-muted); }
+  @keyframes ds-spin { to { transform: rotate(360deg); } }
+  @keyframes ds-sheet-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes ds-dialog-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .ds-button, .ds-spinner, .ds-preview-sheet, .ds-preview-notice { animation: none !important; transition-duration: 1ms !important; } }
+}
+
+@layer components {
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.18);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    animation: auth-overlay-in 220ms var(--ease-out) both;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 320px;
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.5rem 1.25rem 1.125rem;
+    text-align: center;
+    border: 1px solid rgba(17, 107, 78, 0.12);
+    box-shadow:
+      0 10px 28px -12px rgba(9, 63, 45, 0.28);
+    transform-origin: center;
+    animation: auth-card-in 220ms var(--ease-out) both;
+  }
+
+  .auth-card__glyph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    margin-bottom: 1rem;
+  }
+
+  .auth-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 32px;
+  }
+
+  .auth-link__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .auth-link__mark--logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .auth-link__mark--logo > div {
+    width: 28px;
+    height: 28px;
+  }
+
+  .auth-link__line {
+    position: relative;
+    width: 48px;
+    height: 2px;
+    border-radius: 999px;
+    background: #eaf5f0;
+    flex-shrink: 0;
+  }
+
+  .auth-link__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #116b4e;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .auth-link--connecting .auth-link__fill {
+    animation: auth-link-fill 1.6s linear infinite;
+  }
+
+  .auth-link--error .auth-link__fill {
+    animation: auth-link-fill 1.6s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .auth-link--success .auth-link__fill {
+    transform: scaleX(1);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .auth-link__check {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #116b4e;
+    background: #fff;
+    border-radius: 999px;
+    animation: auth-mark-in 180ms var(--ease-out) both;
+  }
+
+  .auth-card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #0f172a;
+    text-wrap: balance;
+  }
+
+  .auth-card__subtitle {
+    margin: 0.375rem 0 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #64748b;
+    text-wrap: pretty;
+  }
+
+  .auth-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin-top: 1.5rem;
+  }
+
+  .auth-card__primary,
+  .auth-card__secondary {
+    width: 100%;
+    height: 38px;
+    border: 0;
+    border-radius: 0.75rem;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
+  }
+
+  .auth-card__primary {
+    background: #116b4e;
+    color: #fff;
+  }
+
+  .auth-card__secondary {
+    background: transparent;
+    color: #64748b;
+  }
+
+  .auth-card__primary:active,
+  .auth-card__secondary:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-overlay,
+    .auth-card,
+    .auth-link__check {
+      animation: none;
+    }
+    .auth-link--connecting .auth-link__fill,
+    .auth-link--error .auth-link__fill {
+      animation: none;
+      transform: scaleX(0.55);
+    }
+    .auth-link--success .auth-link__fill {
+      transition: none;
+    }
+    .auth-card__primary,
+    .auth-card__secondary {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .auth-overlay {
+      background: rgba(15, 23, 42, 0.62);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .auth-card__primary:hover {
+      background: #0d5940;
+    }
+    .auth-card__secondary:hover {
+      background: #f8fafc;
+    }
+  }
+}
+
+@keyframes auth-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes auth-link-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes auth-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SpendDesk Signature — surface + type tokens
+   Warm white surfaces, charcoal ink, signature emerald accent.
+   Unlayered on purpose: these beat Tailwind's layered utilities without
+   !important, so every existing `bg-white` / `text-slate-900` in the app
+   picks up the new palette with no per-component edits.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --sd-surface: #ffffff;
+  --sd-surface-sunken: #f8fafc;
+  --sd-ink: #1b1c1e;
+  --sd-emerald: #047857;
+}
+
+body {
+  background: #f8fafc;
+  color: var(--sd-ink);
+  font-feature-settings: 'cv05', 'ss01';
+}
+
+.bg-white {
+  background-color: var(--sd-surface);
+}
+
+.bg-slate-50 {
+  background-color: var(--sd-surface-sunken);
+}
+
+.bg-slate-100 {
+  background-color: #f1f5f9;
+}
+
+.text-slate-900 {
+  color: var(--sd-ink);
+}
+
+.text-slate-800 {
+  color: #2a2b2e;
+}
+
+/* ── Micro-motion ───────────────────────────────────────────────────────── */
+.sd-sheet-in {
+  animation: sd-sheet-in 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  transform-origin: bottom center;
+}
+
+.sd-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: sd-check-draw 420ms 120ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Subtle lift for interactive cards. */
+.sd-lift {
+  transition:
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sd-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.5);
+  }
+}
+
+@keyframes sd-sheet-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sd-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── `animate-in` family ──────────────────────────────────────────────────
+   The project uses tailwindcss-animate's class names but ships no plugin, so
+   every `animate-in fade-in`, `zoom-in-95` … in the app was silently doing
+   nothing (animation-name unset, duration 0s). These definitions give the
+   whole UI its intended subtle entrance motion — one shared `sd-enter`
+   keyframe driven by the modifier utilities, exactly like the plugin.
+   ───────────────────────────────────────────────────────────────────────── */
+.animate-in {
+  animation-name: sd-enter;
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes sd-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale(var(--tw-enter-scale, 1));
+  }
+}
+
+.fade-in {
+  --tw-enter-opacity: 0;
+}
+
+.zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+
+.slide-in-from-top-1 {
+  --tw-enter-translate-y: -0.25rem;
+}
+
+/* Animation durations sit after `.animate-in` so they win the cascade for
+   `animation-duration` while leaving Tailwind's transition-duration intact. */
+.duration-100 {
+  animation-duration: 100ms;
+}
+.duration-150 {
+  animation-duration: 150ms;
+}
+.duration-200 {
+  animation-duration: 200ms;
+}
+.duration-300 {
+  animation-duration: 300ms;
+}
+.duration-500 {
+  animation-duration: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .fade-in,
+  .zoom-in-95,
+  .slide-in-from-top-1 {
+    animation: none;
+    --tw-enter-opacity: 1;
+    --tw-enter-scale: 1;
+    --tw-enter-translate-y: 0;
+  }
+}
+
+@keyframes sd-splash-line {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.sd-splash-line {
+  animation: sd-splash-line 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ── New splash: dark emerald night with a breathing aura, pulse rings,
+   a popped-in logo tile, a letter-by-letter wordmark and a tracking tagline.
+   Transform/opacity only (plus one letter-spacing reveal), all keyframed to
+   park in their final state, and all neutralised under reduced motion. ─── */
+@keyframes sd-splash-breathe {
+  0%,
+  100% {
+    opacity: 0.8;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.07;
+  }
+}
+
+.sd-splash-breathe {
+  animation: sd-splash-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes sd-ping-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.sd-ping-ring {
+  animation: sd-ping-ring 1.6s cubic-bezier(0.16, 0.85, 0.32, 1) infinite;
+}
+
+@keyframes sd-logo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sd-logo-pop {
+  animation: sd-logo-pop 620ms cubic-bezier(0.16, 0.85, 0.32, 1) both;
+}
+
+@keyframes sd-letter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sd-letter {
+  animation: sd-letter 480ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes sd-tagline {
+  from {
+    opacity: 0;
+    letter-spacing: 0.9em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.5em;
+  }
+}
+
+.sd-tagline {
+  animation: sd-tagline 700ms 460ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Splash waves: a slow lateral drift so the layered gradients read as
+   moving water instead of flat shapes. Horizontal-only, transform-only. */
+@keyframes sd-wave-drift {
+  from {
+    transform: translateX(-1.5%);
+  }
+  to {
+    transform: translateX(1.5%);
+  }
+}
+
+.sd-wave {
+  animation: sd-wave-drift 7s ease-in-out infinite alternate;
+}
+
+.sd-wave-slow {
+  animation-duration: 10s;
+}
+
+.sd-wave-fast {
+  animation-duration: 5.5s;
+}
+
+/* Onboarding "All set" celebration: PARTY CONFETTI bursting out of the check,
+   the way a payment-success screen does - each piece flies outward on its own
+   vector, spins, and fades. Transform + opacity only, so it stays on the
+   compositor and costs nothing while it runs. */
+@keyframes sd-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.3);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sd-bx, 0px), var(--sd-by, 0px), 0)
+      rotate(var(--sd-brot, 180deg)) scale(1);
+  }
+}
+
+.sd-burst {
+  animation: sd-burst var(--sd-bdur, 1050ms) cubic-bezier(0.16, 0.85, 0.32, 1) both;
+}
+
+/* Soft ring expanding away from the check mark as it lands. */
+@keyframes sd-check-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+.sd-check-ring {
+  animation: sd-check-ring 950ms cubic-bezier(0.16, 0.85, 0.32, 1) both;
+}
+
+@keyframes sd-confetti-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sd-confetti-pop {
+  animation: sd-confetti-pop 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-wave,
+  .sd-confetti-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* Confetti that cannot move must not clutter the success screen. */
+  .sd-burst,
+  .sd-check-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes sd-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes sd-count-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sd-count-pop {
+  animation: sd-count-pop 380ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-sheet-in,
+  .sd-check-draw,
+  .sd-count-pop,
+  .sd-lift,
+  .sd-splash-line {
+    animation: none;
+    transition: none;
+    stroke-dashoffset: 0;
+  }
+  /* Splash: everything visible in its resting state, no looping motion. */
+  .sd-splash-breathe {
+    animation: none;
+    opacity: 0.9;
+    scale: 1;
+  }
+  .sd-ping-ring {
+    animation: none;
+    opacity: 0;
+  }
+  .sd-logo-pop,
+  .sd-letter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .sd-tagline {
+    animation: none;
+    opacity: 1;
+    letter-spacing: 0.5em;
+  }
+}
+
+/* Google Identity / FedCM "Signed in as" chip injected at the bottom of the page. */
+#credential_picker_container,
+#credential_picker_iframe,
+div[id^="gsi_"],
+iframe[src*="accounts.google.com/gsi/"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

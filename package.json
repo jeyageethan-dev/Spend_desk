@@ -1,0 +1,50 @@
+{
+  "name": "money-tracker",
+  "private": true,
+  "homepage": "https://jeyageethan-official.github.io/spend-desk/",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "tsx scripts/verify.ts",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
+    "test:native": "tsx scripts/verify-native-backend.ts",
+    "test:phase2": "node --import tsx --test tests/qa-phase-2.test.ts",
+    "prebuild": "npm test && npm run test:native && npm run test:phase2 && npm run test:qa-endpoints && npm run test:workspace-sql && npm run audit:qa && npm run test:premium",
+    "test:qa-endpoints": "tsx scripts/verify-qa-endpoints.ts",
+    "audit:qa": "tsx scripts/qa-security-report.ts",
+    "test:workspace-sql": "tsx scripts/verify-workspace-sql.ts",
+    "test:premium": "node --import tsx --test tests/qa-premium-sheets.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@supabase/supabase-js": "^2.78.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.21",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "postcss": "^8.4.49",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "0.28.2",
+    "gh-pages": "^6.3.0",
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.21.0",
+    "typescript": "^5.6.3"
+  }
+}

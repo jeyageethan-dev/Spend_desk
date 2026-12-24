@@ -1,0 +1,69 @@
+name: QA premium sheets verification
+on:
+  push:
+    branches:
+      - qa/scoped-live-candidate
+      - qa/production-release-rehearsal
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ !contains(github.event.head_commit.message, '[release-targeted]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Premium sheet regressions
+        run: npm run test:premium
+      - name: Existing offline regression suites
+        run: |
+          npm test
+          npm run test:native
+          npm run test:phase2
+      - name: TypeScript validation
+        run: npm run lint
+      - name: Compile app without live endpoint probes or deployment
+        run: npm exec --offline -- vite build
+      - name: Verify the authenticated entry in a production-style build
+        run: |
+          npm exec --offline -- vite build --mode release-rehearsal --outDir dist-rehearsal
+      - name: Compile and verify the production workspace rollout path
+        run: |
+          VITE_WORKSPACE_CANDIDATE=true VITE_SPENDDESK_MANAGED_SHEETS=true npm exec --offline -- vite build --mode production-rollout --outDir dist-production-rollout
+          node --test tests/release-entry.test.cjs
+          node --import tsx --test tests/production-workspace-entry.test.ts
+      - name: Verify isolated managed Sheets access and bundle both Edge entrypoints
+        run: |
+          node --import tsx --test tests/managed-sheets-access.test.ts tests/managed-sheets-handler.test.ts
+          npm exec --offline -- esbuild supabase/functions/spenddesk-qa-integrations/index.ts supabase/functions/spenddesk-managed-sheets/index.ts --bundle --platform=neutral --format=esm '--external:https://*' '--external:jsr:*' --outbase=supabase/functions --outdir="$RUNNER_TEMP/spenddesk-edge"
+      - name: Verify bounded Sheets recovery
+        run: node --import tsx --test tests/release-sheets-retry.test.ts tests/google-token-refresh.test.ts
+      - name: Verify deployed endpoints without credentials
+        run: npm run test:qa-endpoints
+
+  release-targeted:
+    if: github.ref == 'refs/heads/qa/production-release-rehearsal' && contains(github.event.head_commit.message, '[release-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify changed production delivery access and handler boundaries
+        run: node --import tsx --test tests/managed-sheets-access.test.ts tests/managed-sheets-handler.test.ts tests/legacy-sheet-adoption.test.ts tests/legacy-backup-compatibility.test.ts
+      - name: Type-check changed source
+        run: npm run lint
+      - name: Compile guarded production rollout (no deployment)
+        env:
+          VITE_WORKSPACE_CANDIDATE: 'true'
+          VITE_SPENDDESK_MANAGED_SHEETS: 'true'
+          VITE_SPENDDESK_PRODUCTION_INTEGRATIONS: 'true'
+        run: npm exec --offline -- vite build --mode production-rollout --outDir dist-production-rollout

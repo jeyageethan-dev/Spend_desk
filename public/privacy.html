@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy Policy — SpendDesk</title>
+    <style>
+      :root{--bg:#E3E9E5;--panel:#F0F3F1;--ink:#192638;--muted:#46594F;--line:#D1DBD5;--control:#B1C3B8;--btn:#EDF1EF;--btn-ink:#192638;--legal:#58695F}
+      html.dark{--bg:#050506;--panel:#101012;--ink:#FAFAFA;--muted:#B7B7BC;--line:#303034;--control:#45454A;--btn:#212124;--btn-ink:#FAFAFA;--legal:#A3ACA7}
+      *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+      .legal-header{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;padding:0 15px;background:var(--panel);border-bottom:1px solid var(--line);z-index:20}.legal-back{width:34px;height:34px;border-radius:50%;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--btn-ink);cursor:pointer;transition:transform 100ms cubic-bezier(.22,1,.36,1)}.legal-back:active{transform:scale(.96)}.legal-header-title{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:650;color:var(--ink);white-space:nowrap;pointer-events:none}.legal-main{max-width:730px;margin:0 auto;padding:72px 16px calc(36px + env(safe-area-inset-bottom,0px))}.legal-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:27px 24px}.doc h1{margin:0 0 10px;font-size:21px;font-weight:650;color:var(--ink)}.draft{font-size:11px;color:var(--muted);padding-bottom:13px;border-bottom:1px solid var(--line)}.doc h2{font-size:14px;margin:21px 0 6px;font-weight:650;color:var(--ink)}.doc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.docfooter{margin-top:25px;border-top:1px solid var(--line);padding-top:16px}.legal-footer-back{width:100%;height:45px;border-radius:9px;border:1px solid var(--control);background:var(--panel);color:var(--ink);font:550 12px Inter,-apple-system,sans-serif;cursor:pointer}.legal-links{text-align:center;font-size:11px;line-height:1.75;color:var(--legal);margin-top:19px}.legal-links a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:500}
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { renderLegalPage } from '/src/html-runtime/legal-pages.ts';
+      renderLegalPage('privacy');
+    </script>
+  </body>
+</html>
